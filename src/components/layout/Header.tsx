@@ -1,0 +1,76 @@
+import { ClipboardList, LayoutGrid, Search, ShoppingBag, UserRound } from 'lucide-react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useCart } from '../../store/CartProvider'
+import { Logo } from './Logo'
+import { navLinks } from './nav'
+
+function DesktopNav() {
+  const { pathname } = useLocation()
+  const ref = useRef<HTMLElement>(null)
+  const [pill, setPill] = useState<{ x: number; width: number } | null>(null)
+
+  useLayoutEffect(() => {
+    const nav = ref.current
+    if (!nav) return
+    const measure = () => {
+      const active = nav.querySelector<HTMLElement>('[aria-current="page"]')
+      setPill(active ? { x: active.offsetLeft, width: active.offsetWidth } : null)
+    }
+    measure()
+    // Shrift yuklanganda yoki oyna oʻlchami oʻzgarganda qayta oʻlchaydi.
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(measure)
+    nav.querySelectorAll('a').forEach((a) => observer.observe(a))
+    observer.observe(nav)
+    return () => observer.disconnect()
+  }, [pathname])
+
+  return (
+    <nav ref={ref} aria-label="Asosiy menyu" className="relative hidden rounded-full bg-berry-100/55 min-[900px]:flex">
+      {pill && <span className="nav-indicator" style={{ width: pill.width, transform: `translateX(${pill.x}px)` }} aria-hidden />}
+      {navLinks.map((link) => (
+        <NavLink key={link.to} to={link.to} end={link.to === '/'} className="relative rounded-full px-4 py-2.5 text-sm font-semibold text-ink/75 hover:text-berry-700 aria-[current=page]:text-berry-700">
+          {link.label}
+        </NavLink>
+      ))}
+    </nav>
+  )
+}
+
+export function Header() {
+  const { count } = useCart()
+  return (
+    <header className="sticky top-0 z-40 pt-[max(0.6rem,env(safe-area-inset-top))]">
+      <div className="shell">
+        <div className="glass flex items-center justify-between gap-2 rounded-full py-1.5 pr-1.5 pl-4">
+          <Logo />
+          <DesktopNav />
+          <div className="flex items-center">
+            <Link to="/kategoriyalar" className="icon-btn hover:bg-white/80 min-[900px]:hidden!" aria-label="Kategoriyalar">
+              <LayoutGrid size={20} aria-hidden />
+            </Link>
+            <Link to="/buyurtmalar" className="icon-btn hover:bg-white/80 min-[900px]:hidden!" aria-label="Buyurtmalar tarixi">
+              <ClipboardList size={20} aria-hidden />
+            </Link>
+            <Link to="/qidiruv" className="icon-btn hidden! hover:bg-white/80 min-[900px]:inline-grid!" aria-label="Qidiruv">
+              <Search size={20} aria-hidden />
+            </Link>
+            <Link to="/profil" className="icon-btn hidden! hover:bg-white/80 min-[900px]:inline-grid!" aria-label="Profil">
+              <UserRound size={20} aria-hidden />
+            </Link>
+            <Link to="/savatcha" className="btn btn-primary ml-1 hidden! min-h-11! px-5! min-[900px]:inline-flex!">
+              <ShoppingBag size={18} aria-hidden />
+              Savatcha
+              {count > 0 && (
+                <span key={count} className="bump grid h-6 min-w-6 place-items-center rounded-full bg-white px-1.5 text-xs font-bold text-berry-700">
+                  {count}
+                </span>
+              )}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </header>
+  )
+}

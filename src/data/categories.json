@@ -1,0 +1,74 @@
+[
+  {
+    "id": "tortlar",
+    "slug": "tortlar",
+    "name": "Tortlar",
+    "description": "Bayram va kundalik dasturxon uchun",
+    "image": "https://images.unsplash.com/photo-1621303837174-89787a7d4729",
+    "order": 1,
+    "visible": true
+  },
+  {
+    "id": "pishiriqlar",
+    "slug": "pishiriqlar",
+    "name": "Pishiriqlar",
+    "description": "Har tong yangi yopilgan",
+    "image": "https://images.unsplash.com/photo-1623334044303-241021148842",
+    "order": 2,
+    "visible": true
+  },
+  {
+    "id": "kapkeyklar",
+    "slug": "kapkeyklar",
+    "name": "Kapkeyklar",
+    "description": "Kichik, bezakli va yumshoq",
+    "image": "https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7",
+    "order": 3,
+    "visible": true
+  },
+  {
+    "id": "makaronlar",
+    "slug": "makaronlar",
+    "name": "Makaronlar",
+    "description": "Bodom unidan nafis fransuz shirinligi",
+    "image": "https://images.unsplash.com/photo-1569864358642-9d1684040f43",
+    "order": 4,
+    "visible": true
+  },
+  {
+    "id": "pechenyelar",
+    "slug": "pechenyelar",
+    "name": "Pechenyelar",
+    "description": "Qarsildoq chekka, yumshoq markaz",
+    "image": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e",
+    "order": 5,
+    "visible": true
+  },
+  {
+    "id": "konfetlar",
+    "slug": "konfetlar",
+    "name": "Konfetlar",
+    "description": "Tryufel, shokolad va karamel",
+    "image": "https://images.unsplash.com/photo-1775201630951-665651af1747",
+    "order": 6,
+    "visible": true
+  },
+  {
+    "id": "desertlar",
+    "slug": "desertlar",
+    "name": "Desertlar",
+    "description": "Qoshiq bilan yeyiladigan lazzat",
+    "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb",
+    "order": 7,
+    "visible": true
+  },
+  {
+    "id": "boshqalar",
+    "slug": "boshqalar",
+    "name": "Boshqalar",
+    "description": "Donut, tart va yangi tajribalar",
+    "image": "https://images.unsplash.com/photo-1495147466023-ac5c588e2e94",
+    "order": 8,
+    "visible": true
+  }
+]

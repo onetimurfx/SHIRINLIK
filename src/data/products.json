@@ -1,0 +1,1003 @@
+[
+  {
+    "id": "olchali-shokoladli-tort",
+    "slug": "olchali-shokoladli-tort",
+    "categoryId": "tortlar",
+    "name": "Olchali shokoladli tort",
+    "price": 320000,
+    "unit": "tort",
+    "shortDescription": "Uch qavat shokolad, krem va toʻq olcha.",
+    "description": "Uch qavatli shokoladli biskvit, qaymoqli krem va butun olchalar. Ustidan qizil olcha jelesi quyilgan.",
+    "images": [
+      "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62"
+    ],
+    "availability": "in_stock",
+    "leadDays": 1,
+    "popularity": 98,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [
+      {
+        "id": "size",
+        "name": "Oʻlcham",
+        "choices": [
+          {
+            "id": "1kg",
+            "label": "1 kg",
+            "priceDelta": 0
+          },
+          {
+            "id": "1-5kg",
+            "label": "1,5 kg",
+            "priceDelta": 130000
+          },
+          {
+            "id": "2kg",
+            "label": "2 kg",
+            "priceDelta": 250000
+          }
+        ]
+      }
+    ],
+    "attributes": [
+      {
+        "label": "Tarkibi",
+        "value": "Shokolad, olcha, qaymoq, tuxum, un"
+      },
+      {
+        "label": "Saqlash",
+        "value": "+2…+6 °C, 72 soatgacha"
+      }
+    ]
+  },
+  {
+    "id": "pushti-bayram-torti",
+    "slug": "pushti-bayram-torti",
+    "categoryId": "tortlar",
+    "name": "Pushti bayram torti",
+    "price": 290000,
+    "unit": "tort",
+    "shortDescription": "Nozik vanilli biskvit va pushti krem.",
+    "description": "Vanilli biskvit, yengil krem-chiz va pushti rangdagi silliq bezak. Tugʻilgan kun uchun yozuv bepul qoʻshiladi.",
+    "images": [
+      "https://images.unsplash.com/photo-1621303837174-89787a7d4729"
+    ],
+    "availability": "in_stock",
+    "leadDays": 1,
+    "popularity": 92,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [
+      {
+        "id": "size",
+        "name": "Oʻlcham",
+        "choices": [
+          {
+            "id": "1kg",
+            "label": "1 kg",
+            "priceDelta": 0
+          },
+          {
+            "id": "1-5kg",
+            "label": "1,5 kg",
+            "priceDelta": 130000
+          },
+          {
+            "id": "2kg",
+            "label": "2 kg",
+            "priceDelta": 250000
+          }
+        ]
+      }
+    ],
+    "attributes": [
+      {
+        "label": "Tarkibi",
+        "value": "Vanil, krem-chiz, tuxum, un"
+      },
+      {
+        "label": "Saqlash",
+        "value": "+2…+6 °C, 72 soatgacha"
+      }
+    ],
+    "oldPrice": 340000
+  },
+  {
+    "id": "shokolad-sousli-tort",
+    "slug": "shokolad-sousli-tort",
+    "categoryId": "tortlar",
+    "name": "Shokolad sousli oq tort",
+    "price": 275000,
+    "unit": "tort",
+    "shortDescription": "Oq krem ustida iliq shokolad.",
+    "description": "Sutli biskvit, oq krem va qirralaridan oqib tushgan quyuq shokolad sousi.",
+    "images": [
+      "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b"
+    ],
+    "availability": "in_stock",
+    "leadDays": 1,
+    "popularity": 71,
+    "createdAt": "2026-10-12",
+    "tags": [],
+    "options": [
+      {
+        "id": "size",
+        "name": "Oʻlcham",
+        "choices": [
+          {
+            "id": "1kg",
+            "label": "1 kg",
+            "priceDelta": 0
+          },
+          {
+            "id": "1-5kg",
+            "label": "1,5 kg",
+            "priceDelta": 130000
+          },
+          {
+            "id": "2kg",
+            "label": "2 kg",
+            "priceDelta": 250000
+          }
+        ]
+      }
+    ],
+    "attributes": [
+      {
+        "label": "Tarkibi",
+        "value": "Sut, shokolad, qaymoq, tuxum, un"
+      },
+      {
+        "label": "Saqlash",
+        "value": "+2…+6 °C, 48 soatgacha"
+      }
+    ]
+  },
+  {
+    "id": "shokoladli-muss-tort",
+    "slug": "shokoladli-muss-tort",
+    "categoryId": "tortlar",
+    "name": "Shokoladli muss torti",
+    "price": 360000,
+    "unit": "tort",
+    "shortDescription": "Havodek yengil muss va ganash.",
+    "description": "Belgiya uslubidagi shokoladli muss, ganash tomchilari va shakar marvaridlar.",
+    "images": [
+      "https://images.unsplash.com/photo-1602351447937-745cb720612f"
+    ],
+    "availability": "preorder",
+    "leadDays": 2,
+    "popularity": 80,
+    "createdAt": "2026-11-18",
+    "tags": [
+      "yangi"
+    ],
+    "options": [
+      {
+        "id": "size",
+        "name": "Oʻlcham",
+        "choices": [
+          {
+            "id": "1kg",
+            "label": "1 kg",
+            "priceDelta": 0
+          },
+          {
+            "id": "1-5kg",
+            "label": "1,5 kg",
+            "priceDelta": 130000
+          },
+          {
+            "id": "2kg",
+            "label": "2 kg",
+            "priceDelta": 250000
+          }
+        ]
+      }
+    ],
+    "attributes": [
+      {
+        "label": "Tarkibi",
+        "value": "Shokolad, qaymoq, tuxum"
+      },
+      {
+        "label": "Saqlash",
+        "value": "+2…+6 °C, 48 soatgacha"
+      }
+    ]
+  },
+  {
+    "id": "uch-qavatli-tantana-torti",
+    "slug": "uch-qavatli-tantana-torti",
+    "categoryId": "tortlar",
+    "name": "Uch qavatli tantana torti",
+    "price": 1450000,
+    "unit": "tort",
+    "shortDescription": "Toʻy va yubiley uchun gilosli tort.",
+    "description": "Uch qavatli oq tort, gilos bilan bezatilgan. Taxminan 30 mehmonga yetadi. Buyurtma kamida uch kun oldin qabul qilinadi.",
+    "images": [
+      "https://images.unsplash.com/photo-1764380746142-b35392fe7428"
+    ],
+    "availability": "preorder",
+    "leadDays": 3,
+    "popularity": 60,
+    "createdAt": "2026-11-05",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Vazni",
+        "value": "5 kg atrofida"
+      },
+      {
+        "label": "Porsiya",
+        "value": "28–32 kishi"
+      }
+    ]
+  },
+  {
+    "id": "sariyogli-kruassan",
+    "slug": "sariyogli-kruassan",
+    "categoryId": "pishiriqlar",
+    "name": "Sariyogʻli kruassan",
+    "price": 22000,
+    "unit": "dona",
+    "shortDescription": "Qat-qat, qarsildoq va xushboʻy.",
+    "description": "72 soat dam olgan xamir va tabiiy sariyogʻ. Ertalab 7:00 da pechdan chiqadi.",
+    "images": [
+      "https://images.unsplash.com/photo-1623334044303-241021148842"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 95,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Vazni",
+        "value": "80 g"
+      },
+      {
+        "label": "Saqlash",
+        "value": "Xona haroratida 24 soat"
+      }
+    ]
+  },
+  {
+    "id": "shakar-upali-kruassan",
+    "slug": "shakar-upali-kruassan",
+    "categoryId": "pishiriqlar",
+    "name": "Shakar upali kruassanlar",
+    "price": 75000,
+    "unit": "toʻplam",
+    "shortDescription": "Uchta kruassan, ustida mayin shakar.",
+    "description": "Mayin shakar upasi sepilgan uchta kruassandan iborat toʻplam.",
+    "images": [
+      "https://images.unsplash.com/photo-1763207291761-e27bb059d851"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 55,
+    "createdAt": "2026-11-22",
+    "tags": [
+      "yangi"
+    ],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Soni",
+        "value": "3 dona"
+      }
+    ]
+  },
+  {
+    "id": "dolchinli-bulochka",
+    "slug": "dolchinli-bulochka",
+    "categoryId": "pishiriqlar",
+    "name": "Dolchinli bulochka",
+    "price": 26000,
+    "unit": "dona",
+    "shortDescription": "Iliq dolchin va karamel glazur.",
+    "description": "Yumshoq xamir, seylon dolchini va qaymoqli glazur.",
+    "images": [
+      "https://images.unsplash.com/photo-1783058890700-4aee307c36a9"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 77,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Vazni",
+        "value": "110 g"
+      }
+    ],
+    "oldPrice": 30000
+  },
+  {
+    "id": "pistali-paxlava",
+    "slug": "pistali-paxlava",
+    "categoryId": "pishiriqlar",
+    "name": "Pistali paxlava",
+    "price": 135000,
+    "unit": "quti",
+    "shortDescription": "Yupqa qatlamlar, pista va asal.",
+    "description": "Qoʻlda yoyilgan yupqa xamir, maydalangan pista va asalli sharbat.",
+    "images": [
+      "https://images.unsplash.com/photo-1778448563279-e7b39093933c"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 88,
+    "createdAt": "2026-11-10",
+    "tags": [],
+    "options": [
+      {
+        "id": "size",
+        "name": "Vazni",
+        "choices": [
+          {
+            "id": "500g",
+            "label": "500 g",
+            "priceDelta": 0
+          },
+          {
+            "id": "1kg",
+            "label": "1 kg",
+            "priceDelta": 120000
+          }
+        ]
+      }
+    ],
+    "attributes": [
+      {
+        "label": "Tarkibi",
+        "value": "Pista, asal, sariyogʻ, un"
+      },
+      {
+        "label": "Saqlash",
+        "value": "7 kungacha"
+      }
+    ]
+  },
+  {
+    "id": "qizil-baxmal-kapkeyk",
+    "slug": "qizil-baxmal-kapkeyk",
+    "categoryId": "kapkeyklar",
+    "name": "Qizil baxmal kapkeyk",
+    "price": 24000,
+    "unit": "dona",
+    "shortDescription": "Krem-chizli klassik red velvet.",
+    "description": "Qizil baxmal biskvit va ustida yumshoq krem-chiz qalpoqchasi.",
+    "images": [
+      "https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 90,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Vazni",
+        "value": "90 g"
+      }
+    ]
+  },
+  {
+    "id": "qulupnayli-kapkeyk",
+    "slug": "qulupnayli-kapkeyk",
+    "categoryId": "kapkeyklar",
+    "name": "Qulupnayli kapkeyk",
+    "price": 23000,
+    "unit": "dona",
+    "shortDescription": "Pushti qulupnay kremi bilan.",
+    "description": "Vanilli biskvit va haqiqiy qulupnay pyuresidan tayyorlangan krem.",
+    "images": [
+      "https://images.unsplash.com/photo-1599785209707-a456fc1337bb"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 84,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Vazni",
+        "value": "90 g"
+      }
+    ],
+    "oldPrice": 28000
+  },
+  {
+    "id": "funduqli-kapkeyk",
+    "slug": "funduqli-kapkeyk",
+    "categoryId": "kapkeyklar",
+    "name": "Funduqli shokoladli kapkeyk",
+    "price": 29000,
+    "unit": "dona",
+    "shortDescription": "Funduq kremi va shokolad.",
+    "description": "Shokoladli biskvit, funduq kremi, shokolad chiziqlari va bitta tryufel.",
+    "images": [
+      "https://images.unsplash.com/photo-1603532648955-039310d9ed75"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 69,
+    "createdAt": "2026-11-14",
+    "tags": [
+      "yangi"
+    ],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Vazni",
+        "value": "100 g"
+      }
+    ]
+  },
+  {
+    "id": "kapkeyk-toplami",
+    "slug": "kapkeyk-toplami",
+    "categoryId": "kapkeyklar",
+    "name": "Kapkeyk toʻplami",
+    "price": 129000,
+    "unit": "quti",
+    "shortDescription": "Olti xil taʼm bitta qutida.",
+    "description": "Olti xil bezak va taʼmdagi kapkeyklar. Sovgʻa qutisida yetkaziladi.",
+    "images": [
+      "https://images.unsplash.com/photo-1771016833998-358dc4cab681"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 82,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Soni",
+        "value": "6 dona"
+      }
+    ],
+    "oldPrice": 150000
+  },
+  {
+    "id": "makaron-uchligi",
+    "slug": "makaron-uchligi",
+    "categoryId": "makaronlar",
+    "name": "Makaron uchligi",
+    "price": 42000,
+    "unit": "toʻplam",
+    "shortDescription": "Uch xil taʼmni tatib koʻring.",
+    "description": "Mavsumiy uchta taʼm: tashqarisi nozik qobiq, ichi yumshoq ganash.",
+    "images": [
+      "https://images.unsplash.com/photo-1558024920-b41e1887dc32"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 73,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Soni",
+        "value": "3 dona"
+      },
+      {
+        "label": "Tarkibi",
+        "value": "Bodom uni, tuxum oqi"
+      }
+    ]
+  },
+  {
+    "id": "parij-makaron-toplami",
+    "slug": "parij-makaron-toplami",
+    "categoryId": "makaronlar",
+    "name": "Parij makaron toʻplami",
+    "price": 156000,
+    "unit": "quti",
+    "shortDescription": "Rang-barang 12 ta makaron.",
+    "description": "Malina, pista, vanil, shokolad va boshqa taʼmlar. Eng koʻp sovgʻa qilinadigan toʻplam.",
+    "images": [
+      "https://images.unsplash.com/photo-1569864358642-9d1684040f43"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 96,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [
+      {
+        "id": "size",
+        "name": "Soni",
+        "choices": [
+          {
+            "id": "12",
+            "label": "12 dona",
+            "priceDelta": 0
+          },
+          {
+            "id": "24",
+            "label": "24 dona",
+            "priceDelta": 140000
+          }
+        ]
+      }
+    ],
+    "attributes": [
+      {
+        "label": "Tarkibi",
+        "value": "Bodom uni, tuxum oqi, ganash"
+      },
+      {
+        "label": "Saqlash",
+        "value": "+2…+6 °C, 5 kun"
+      }
+    ]
+  },
+  {
+    "id": "makaron-minorasi",
+    "slug": "makaron-minorasi",
+    "categoryId": "makaronlar",
+    "name": "Makaron minorasi",
+    "price": 98000,
+    "unit": "toʻplam",
+    "shortDescription": "Ustma-ust terilgan bayramona toʻplam.",
+    "description": "Dasturxon bezagi uchun tayyor terilgan makaronlar toʻplami.",
+    "images": [
+      "https://images.unsplash.com/photo-1702745571735-937e55652374"
+    ],
+    "availability": "out_of_stock",
+    "leadDays": 0,
+    "popularity": 40,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Soni",
+        "value": "7 dona"
+      }
+    ]
+  },
+  {
+    "id": "shokolad-bolakli-pechenye",
+    "slug": "shokolad-bolakli-pechenye",
+    "categoryId": "pechenyelar",
+    "name": "Shokolad boʻlakli pechenye",
+    "price": 48000,
+    "unit": "quti",
+    "shortDescription": "Katta shokolad boʻlaklari bilan.",
+    "description": "Qoʻngʻir shakarli xamir va yirik qora shokolad boʻlaklari.",
+    "images": [
+      "https://images.unsplash.com/photo-1499636136210-6f4ee915583e"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 89,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [
+      {
+        "id": "size",
+        "name": "Soni",
+        "choices": [
+          {
+            "id": "4",
+            "label": "4 dona",
+            "priceDelta": 0
+          },
+          {
+            "id": "8",
+            "label": "8 dona",
+            "priceDelta": 68000
+          }
+        ]
+      }
+    ],
+    "attributes": [
+      {
+        "label": "Boshlangʻich quti",
+        "value": "4 dona"
+      }
+    ]
+  },
+  {
+    "id": "yumshoq-markazli-pechenye",
+    "slug": "yumshoq-markazli-pechenye",
+    "categoryId": "pechenyelar",
+    "name": "Yumshoq markazli pechenye",
+    "price": 56000,
+    "unit": "quti",
+    "shortDescription": "Sindirsangiz, shokolad choʻziladi.",
+    "description": "Ichida erigan shokolad qatlami bor qalin pechenye.",
+    "images": [
+      "https://images.unsplash.com/photo-1761673912837-9f35cfe7f6e4"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 66,
+    "createdAt": "2026-11-24",
+    "tags": [
+      "yangi"
+    ],
+    "options": [
+      {
+        "id": "size",
+        "name": "Soni",
+        "choices": [
+          {
+            "id": "4",
+            "label": "4 dona",
+            "priceDelta": 0
+          },
+          {
+            "id": "8",
+            "label": "8 dona",
+            "priceDelta": 68000
+          }
+        ]
+      }
+    ],
+    "attributes": [
+      {
+        "label": "Boshlangʻich quti",
+        "value": "4 dona"
+      }
+    ]
+  },
+  {
+    "id": "uy-pechenyesi",
+    "slug": "uy-pechenyesi",
+    "categoryId": "pechenyelar",
+    "name": "Uy pechenyesi",
+    "price": 38000,
+    "unit": "quti",
+    "shortDescription": "Choy yoniga oddiy va mazali.",
+    "description": "Uy usulida pishirilgan qarsildoq pechenyelar.",
+    "images": [
+      "https://images.unsplash.com/photo-1558961363-fa8fdf82db35"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 52,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Vazni",
+        "value": "400 g"
+      }
+    ],
+    "oldPrice": 45000
+  },
+  {
+    "id": "kakaoli-tryufel",
+    "slug": "kakaoli-tryufel",
+    "categoryId": "konfetlar",
+    "name": "Kakaoli tryufel",
+    "price": 89000,
+    "unit": "quti",
+    "shortDescription": "Quyuq ganash, ustida kakao.",
+    "description": "Qoʻlda yumaloqlangan shokoladli tryufel, achchiqroq kakao kukuni bilan.",
+    "images": [
+      "https://images.unsplash.com/photo-1775201630951-665651af1747"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 79,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [
+      {
+        "id": "size",
+        "name": "Soni",
+        "choices": [
+          {
+            "id": "9",
+            "label": "9 dona",
+            "priceDelta": 0
+          },
+          {
+            "id": "16",
+            "label": "16 dona",
+            "priceDelta": 60000
+          }
+        ]
+      }
+    ],
+    "attributes": [
+      {
+        "label": "Tarkibi",
+        "value": "Qora shokolad, qaymoq, kakao"
+      }
+    ]
+  },
+  {
+    "id": "yongoqli-tryufel",
+    "slug": "yongoqli-tryufel",
+    "categoryId": "konfetlar",
+    "name": "Yongʻoqli va kokosli tryufel",
+    "price": 99000,
+    "unit": "quti",
+    "shortDescription": "Maydalangan yongʻoq va kokos.",
+    "description": "Ikki xil qoplamali tryufellar: yongʻoq boʻlaklari va kokos qirindisi.",
+    "images": [
+      "https://images.unsplash.com/photo-1787788629722-02cf905bb188"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 58,
+    "createdAt": "2026-11-27",
+    "tags": [
+      "yangi"
+    ],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Soni",
+        "value": "12 dona"
+      },
+      {
+        "label": "Tarkibi",
+        "value": "Shokolad, yongʻoq, kokos"
+      }
+    ]
+  },
+  {
+    "id": "sovga-shokolad-qutisi",
+    "slug": "sovga-shokolad-qutisi",
+    "categoryId": "konfetlar",
+    "name": "Sovgʻa shokolad qutisi",
+    "price": 185000,
+    "unit": "quti",
+    "shortDescription": "Chiroyli qutida assorti shokolad.",
+    "description": "Turli nachinkali shokoladlar toʻplami. Tabriknoma qoʻshib berish mumkin.",
+    "images": [
+      "https://images.unsplash.com/photo-1481391319762-47dff72954d9"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 75,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Vazni",
+        "value": "350 g"
+      }
+    ],
+    "oldPrice": 210000
+  },
+  {
+    "id": "rangli-karamellar",
+    "slug": "rangli-karamellar",
+    "categoryId": "konfetlar",
+    "name": "Rangli karamellar",
+    "price": 34000,
+    "unit": "paket",
+    "shortDescription": "Mevali taʼmli rangdor konfetlar.",
+    "description": "Mevali taʼmdagi karamellar, bolalar bayrami uchun qulay.",
+    "images": [
+      "https://images.unsplash.com/photo-1600359756098-8bc52195bbf4"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 35,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Vazni",
+        "value": "300 g"
+      }
+    ]
+  },
+  {
+    "id": "muzqaymoqli-pechenye-desert",
+    "slug": "muzqaymoqli-pechenye-desert",
+    "categoryId": "desertlar",
+    "name": "Muzqaymoqli pechenye deserti",
+    "price": 45000,
+    "unit": "porsiya",
+    "shortDescription": "Iliq pechenye ustida muzqaymoq.",
+    "description": "Shokoladli pechenye va vanilli muzqaymoq. Sovutgichli sumkada yetkaziladi.",
+    "images": [
+      "https://images.unsplash.com/photo-1551024506-0bccd828d307"
+    ],
+    "availability": "out_of_stock",
+    "leadDays": 0,
+    "popularity": 47,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Vazni",
+        "value": "180 g"
+      }
+    ]
+  },
+  {
+    "id": "mevali-desert",
+    "slug": "mevali-desert",
+    "categoryId": "desertlar",
+    "name": "Qulupnay va bananli desert",
+    "price": 52000,
+    "unit": "porsiya",
+    "shortDescription": "Yangi mevalar va yengil krem.",
+    "description": "Qulupnay va banan boʻlaklari bilan tayyorlangan yengil desert.",
+    "images": [
+      "https://images.unsplash.com/photo-1587314168485-3236d6710814"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 64,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Vazni",
+        "value": "200 g"
+      }
+    ]
+  },
+  {
+    "id": "shokoladli-brauni",
+    "slug": "shokoladli-brauni",
+    "categoryId": "desertlar",
+    "name": "Shokoladli brauni",
+    "price": 32000,
+    "unit": "dona",
+    "shortDescription": "Zich, nam va juda shokoladli.",
+    "description": "Qora shokoladli brauni boʻlaklari, ustidan eritilgan shokolad bilan.",
+    "images": [
+      "https://images.unsplash.com/photo-1606313564200-e75d5e30476c"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 86,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [
+      {
+        "id": "size",
+        "name": "Soni",
+        "choices": [
+          {
+            "id": "1",
+            "label": "1 dona",
+            "priceDelta": 0
+          },
+          {
+            "id": "4",
+            "label": "4 dona",
+            "priceDelta": 88000
+          }
+        ]
+      }
+    ],
+    "attributes": [
+      {
+        "label": "Vazni",
+        "value": "1 dona — 95 g"
+      }
+    ]
+  },
+  {
+    "id": "oreo-stakan-deserti",
+    "slug": "oreo-stakan-deserti",
+    "categoryId": "desertlar",
+    "name": "Pechenyeli stakan deserti",
+    "price": 39000,
+    "unit": "porsiya",
+    "shortDescription": "Krem va qora pechenye qatlamlari.",
+    "description": "Shaffof stakanda qaymoqli krem va shokoladli pechenye qatlamlari.",
+    "images": [
+      "https://images.unsplash.com/photo-1563805042-7684c019e1cb"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 61,
+    "createdAt": "2026-11-20",
+    "tags": [
+      "yangi"
+    ],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Vazni",
+        "value": "220 g"
+      }
+    ]
+  },
+  {
+    "id": "glazurli-donut",
+    "slug": "glazurli-donut",
+    "categoryId": "boshqalar",
+    "name": "Glazurli donut",
+    "price": 18000,
+    "unit": "dona",
+    "shortDescription": "Yumshoq xamir va rangli glazur.",
+    "description": "Yangi qovurilgan donut, glazur va bezaklar bilan.",
+    "images": [
+      "https://images.unsplash.com/photo-1551024601-bec78aea704b"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 76,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Vazni",
+        "value": "75 g"
+      }
+    ]
+  },
+  {
+    "id": "donut-qutisi",
+    "slug": "donut-qutisi",
+    "categoryId": "boshqalar",
+    "name": "Donut assorti qutisi",
+    "price": 96000,
+    "unit": "quti",
+    "shortDescription": "Olti xil donut bir joyda.",
+    "description": "Doʻstlar davrasi uchun aralash taʼmli donutlar.",
+    "images": [
+      "https://images.unsplash.com/photo-1495147466023-ac5c588e2e94"
+    ],
+    "availability": "in_stock",
+    "leadDays": 0,
+    "popularity": 68,
+    "createdAt": "2026-09-01",
+    "tags": [],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Soni",
+        "value": "6 dona"
+      }
+    ],
+    "oldPrice": 108000
+  },
+  {
+    "id": "mevali-tartlar",
+    "slug": "mevali-tartlar",
+    "categoryId": "boshqalar",
+    "name": "Mevali tartlar toʻplami",
+    "price": 142000,
+    "unit": "toʻplam",
+    "shortDescription": "Qumoq xamir, krem va mevalar.",
+    "description": "Kichik tartlar toʻplami: kastard kremi va mavsumiy mevalar.",
+    "images": [
+      "https://images.unsplash.com/photo-1583338917451-face2751d8d5"
+    ],
+    "availability": "in_stock",
+    "leadDays": 1,
+    "popularity": 57,
+    "createdAt": "2026-11-26",
+    "tags": [
+      "yangi"
+    ],
+    "options": [],
+    "attributes": [
+      {
+        "label": "Soni",
+        "value": "6 dona"
+      }
+    ]
+  }
+]
