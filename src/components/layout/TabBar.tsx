@@ -1,25 +1,34 @@
-import { House, Search, ShoppingBag, Store, UserRound } from 'lucide-react'
+import { House, LayoutGrid, Search, ShoppingBag, Store, UserRound, type LucideIcon } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { useCart } from '../../store/CartProvider'
+import { useSite } from '../../store/SiteProvider'
 
-const tabs = [
-  { to: '/', label: 'Bosh', icon: House, match: ['/'] },
-  { to: '/katalog', label: 'Katalog', icon: Store, match: ['/katalog', '/kategoriyalar', '/mahsulot'] },
-  { to: '/qidiruv', label: 'Qidiruv', icon: Search, match: ['/qidiruv'] },
-  { to: '/savatcha', label: 'Savatcha', icon: ShoppingBag, match: ['/savatcha', '/buyurtma'] },
-  { to: '/profil', label: 'Profil', icon: UserRound, match: ['/profil', '/buyurtmalar'] },
-]
+interface Tab {
+  to: string
+  label: string
+  icon: LucideIcon
+  match: string[]
+}
 
 export function TabBar() {
   const { pathname } = useLocation()
   const { count } = useCart()
+  const { features } = useSite().site
+  const tabs: Tab[] = [
+    { to: '/', label: 'Bosh', icon: House, match: ['/'] },
+    { to: '/katalog', label: 'Katalog', icon: Store, match: ['/katalog', '/mahsulot'] },
+    { to: '/kategoriyalar', label: 'Toifalar', icon: LayoutGrid, match: ['/kategoriyalar'] },
+    { to: '/qidiruv', label: 'Qidiruv', icon: Search, match: ['/qidiruv'] },
+    ...(features.cart ? [{ to: '/savatcha', label: 'Savatcha', icon: ShoppingBag, match: ['/savatcha', '/buyurtma'] }] : []),
+    ...(features.profile || features.orders ? [{ to: features.profile ? '/profil' : '/buyurtmalar', label: 'Profil', icon: UserRound, match: ['/profil', '/buyurtmalar'] }] : []),
+  ]
   const section = `/${pathname.split('/')[1] ?? ''}`
   const active = tabs.findIndex((t) => t.match.includes(section))
 
   return (
-    <nav aria-label="Pastki menyu" className="tabbar glass min-[900px]:hidden">
+    <nav aria-label="Pastki menyu" className="tabbar glass min-[900px]:hidden" style={{ ['--tabs' as string]: tabs.length }}>
       {active >= 0 && <span className="tab-indicator" style={{ transform: `translateX(${active * 100}%)` }} aria-hidden />}
-      <ul className="relative grid grid-cols-5">
+      <ul className="relative grid" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
         {tabs.map(({ to, label, icon: Icon }, index) => (
           <li key={to}>
             <Link

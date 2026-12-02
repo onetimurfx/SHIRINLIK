@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { useSite } from '../../store/SiteProvider'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { TabBar } from './TabBar'
@@ -7,6 +8,7 @@ import { TabBar } from './TabBar'
 export function Layout() {
   const { pathname } = useLocation()
   const main = useRef<HTMLElement>(null)
+  const cart = useSite().site.features.cart
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -24,7 +26,7 @@ export function Layout() {
         <Outlet />
       </main>
       {/* Pastki panel kontentni yopib qoʻymasligi uchun joy */}
-      <div className={`min-[900px]:pb-4 ${pathname.startsWith('/mahsulot/') ? 'pb-48' : 'pb-24'}`}>
+      <div className={`min-[900px]:pb-4 ${cart && pathname.startsWith('/mahsulot/') ? 'pb-48' : 'pb-24'}`}>
         <Footer />
       </div>
       <TabBar />

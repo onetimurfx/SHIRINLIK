@@ -6,10 +6,12 @@ import { Photo } from '../ui/Photo'
 import { Price } from '../ui/Price'
 import { AvailabilityBadge } from './AvailabilityBadge'
 import { FavoriteButton } from './FavoriteButton'
+import { useSite } from '../../store/SiteProvider'
 import { useAddToCart } from './useAddToCart'
 
 export function ProductCard({ product }: { product: Product }) {
   const addToCart = useAddToCart()
+  const { cart, favorites } = useSite().site.features
   const available = isAvailable(product)
   const discount = discountPercent(product)
   const badge = discount ? `−${discount}%` : product.tags.includes('yangi') ? 'Yangi' : null
@@ -28,8 +30,8 @@ export function ProductCard({ product }: { product: Product }) {
             {badge}
           </span>
         )}
-        <FavoriteButton product={product} className="absolute! top-1.5 right-1.5 z-10 size-10!" />
-        <button
+        {favorites && <FavoriteButton product={product} className="absolute! top-1.5 right-1.5 z-10 size-10!" />}
+        {cart && <button
           type="button"
           className="icon-btn absolute! right-1.5 bottom-1.5 z-10 bg-berry-600 text-white shadow-lg shadow-berry-900/30 hover:bg-berry-700 disabled:bg-stone-400"
           disabled={!available}
@@ -37,7 +39,7 @@ export function ProductCard({ product }: { product: Product }) {
           onClick={() => addToCart(product)}
         >
           <Plus size={21} aria-hidden />
-        </button>
+        </button>}
       </div>
       <div className="flex flex-1 flex-col px-2 pt-3 pb-2">
         <h3 className="text-[1.02rem] leading-snug sm:text-lg">

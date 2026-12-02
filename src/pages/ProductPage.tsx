@@ -1,5 +1,5 @@
-import { ChevronRight, ShoppingBag } from 'lucide-react'
-import { useState } from 'react'
+import { ChevronRight, Phone, Send, ShoppingBag } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AvailabilityBadge } from '../components/product/AvailabilityBadge'
 import { FavoriteButton } from '../components/product/FavoriteButton'
@@ -13,12 +13,16 @@ import { defaultSelection, isAvailable, resolveSelection, sortProducts } from '.
 import type { Product } from '../domain/types'
 import { useTitle } from '../hooks/useTitle'
 import { formatPrice } from '../lib/format'
+import { analytics } from '../services/analytics'
 import { useCatalog } from '../store/CatalogProvider'
+import { useSite } from '../store/SiteProvider'
 import { NotFoundPage } from './NotFoundPage'
 
 function ProductView({ product }: { product: Product }) {
   const { products, categoryById } = useCatalog()
   const addToCart = useAddToCart()
+  const { features, brand } = useSite().site
+  useEffect(() => analytics.view(product.id, product.categoryId), [product.id, product.categoryId])
   const [selection, setSelection] = useState(() => defaultSelection(product))
   const [quantity, setQuantity] = useState(1)
   const [image, setImage] = useState(product.images[0] ?? '')
@@ -43,7 +47,7 @@ function ProductView({ product }: { product: Product }) {
       <div className="grid items-start gap-6 min-[900px]:grid-cols-2 min-[900px]:gap-10">
         <div className="relative min-[900px]:sticky min-[900px]:top-24">
           <Photo src={image} alt={product.name} priority sizes="(min-width: 900px) 580px, 92vw" className="aspect-square rounded-[2.5rem] border-[6px] border-white/70 shadow-2xl shadow-berry-900/15" />
-          <FavoriteButton product={product} className="absolute! top-5 right-5 size-12!" />
+          {features.favorites && <FavoriteButton product={product} className="absolute! top-5 right-5 size-12!" />}
           {product.images.length > 1 && (
             <div className="mt-3 flex gap-2">
               {product.images.map((src, i) => (
@@ -78,6 +82,7 @@ function ProductView({ product }: { product: Product }) {
             </fieldset>
           ))}
 
+          {features.cart ? (
           <div className="buybar glass-strong flex items-center gap-2 min-[900px]:mt-7!">
             {available && <QuantityStepper label="Mahsulot soni" value={quantity} onChange={setQuantity} />}
             <button type="button" className="btn btn-primary min-w-0 flex-1 px-3!" disabled={!available} onClick={() => addToCart(product, quantity, selection)}>
@@ -88,6 +93,24 @@ function ProductView({ product }: { product: Product }) {
               </span>
             </button>
           </div>
+          ) : (
+            (brand.phone || brand.telegram) && (
+              <div className="mt-7 flex flex-wrap gap-3">
+                {brand.phone && (
+                  <a className="btn btn-primary" href={`tel:${brand.phone.replace(/[^\d+]/g, '')}`}>
+                    <Phone size={18} aria-hidden />
+                    Qoʻngʻiroq qilish
+                  </a>
+                )}
+                {brand.telegram && (
+                  <a className="btn btn-glass" href={`https://t.me/${brand.telegram.trim().replace(/^@/, '')}`} target="_blank" rel="noreferrer">
+                    <Send size={18} aria-hidden />
+                    Telegram
+                  </a>
+                )}
+              </div>
+            )
+          )}
 
           {product.attributes.length > 0 && (
             <dl className="card mt-7 divide-y divide-berry-100 px-5 py-1">

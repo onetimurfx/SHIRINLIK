@@ -1,10 +1,15 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { AppRoutes } from '../app/AppRoutes'
 import { Providers } from '../app/Providers'
 import { staticCatalog, type CatalogRepository } from '../services/catalogRepository'
+
+/** Savatcha, buyurtma, profil va sevimlilar admin paneldan yoqiladigan modullar: bu fayl ular yoqilgan holatni sinaydi. */
+beforeEach(() => {
+  window.localStorage.setItem('shirinlik:v1:site', JSON.stringify({ features: { cart: true, orders: true, profile: true, favorites: true } }))
+})
 
 function open(path = '/', repository?: CatalogRepository) {
   const user = userEvent.setup()

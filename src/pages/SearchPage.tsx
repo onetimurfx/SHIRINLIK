@@ -7,6 +7,7 @@ import { SectionHeader } from '../components/ui/SectionHeader'
 import { sortProducts } from '../domain/catalog'
 import { searchProducts } from '../domain/search'
 import { useTitle } from '../hooks/useTitle'
+import { analytics } from '../services/analytics'
 import { useCatalog } from '../store/CatalogProvider'
 import { useUser } from '../store/UserProvider'
 
@@ -29,13 +30,17 @@ export function SearchPage() {
     input.current?.focus({ preventScroll: true })
   }, [])
 
+  const remember = (query: string) => {
+    rememberSearch(query)
+    analytics.search(query)
+  }
   const search = (value: string) => {
     setText(value)
     setParams(value ? { q: value } : {}, { replace: true })
   }
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    rememberSearch(text)
+    remember(text)
     input.current?.blur()
   }
   const results = searchProducts(catalog, text)
@@ -94,7 +99,7 @@ export function SearchPage() {
           </section>
         </>
       ) : (
-        <div className="mt-6" onClickCapture={() => rememberSearch(text)}>
+        <div className="mt-6" onClickCapture={() => remember(text)}>
           <p className="mb-3 text-sm text-muted" role="status">{results.length} ta natija</p>
           {results.length > 0 ? (
             <ProductGrid products={results} />

@@ -48,7 +48,8 @@
         "label": "Saqlash",
         "value": "+2…+6 °C, 72 soatgacha"
       }
-    ]
+    ],
+    "typeId": "tort"
   },
   {
     "id": "pushti-bayram-torti",
@@ -100,7 +101,8 @@
         "value": "+2…+6 °C, 72 soatgacha"
       }
     ],
-    "oldPrice": 340000
+    "oldPrice": 340000,
+    "typeId": "tort"
   },
   {
     "id": "shokolad-sousli-tort",
@@ -151,7 +153,8 @@
         "label": "Saqlash",
         "value": "+2…+6 °C, 48 soatgacha"
       }
-    ]
+    ],
+    "typeId": "tort"
   },
   {
     "id": "shokoladli-muss-tort",
@@ -204,7 +207,8 @@
         "label": "Saqlash",
         "value": "+2…+6 °C, 48 soatgacha"
       }
-    ]
+    ],
+    "typeId": "tort"
   },
   {
     "id": "uch-qavatli-tantana-torti",
@@ -233,7 +237,8 @@
         "label": "Porsiya",
         "value": "28–32 kishi"
       }
-    ]
+    ],
+    "typeId": "tort"
   },
   {
     "id": "sariyogli-kruassan",
@@ -262,7 +267,8 @@
         "label": "Saqlash",
         "value": "Xona haroratida 24 soat"
       }
-    ]
+    ],
+    "typeId": "dona"
   },
   {
     "id": "shakar-upali-kruassan",
@@ -289,7 +295,8 @@
         "label": "Soni",
         "value": "3 dona"
       }
-    ]
+    ],
+    "typeId": "dona"
   },
   {
     "id": "dolchinli-bulochka",
@@ -315,7 +322,8 @@
         "value": "110 g"
       }
     ],
-    "oldPrice": 30000
+    "oldPrice": 30000,
+    "typeId": "dona"
   },
   {
     "id": "pistali-paxlava",
@@ -361,7 +369,8 @@
         "label": "Saqlash",
         "value": "7 kungacha"
       }
-    ]
+    ],
+    "typeId": "dona"
   },
   {
     "id": "qizil-baxmal-kapkeyk",
@@ -386,7 +395,8 @@
         "label": "Vazni",
         "value": "90 g"
       }
-    ]
+    ],
+    "typeId": "dona"
   },
   {
     "id": "qulupnayli-kapkeyk",
@@ -412,7 +422,8 @@
         "value": "90 g"
       }
     ],
-    "oldPrice": 28000
+    "oldPrice": 28000,
+    "typeId": "dona"
   },
   {
     "id": "funduqli-kapkeyk",
@@ -439,7 +450,8 @@
         "label": "Vazni",
         "value": "100 g"
       }
-    ]
+    ],
+    "typeId": "dona"
   },
   {
     "id": "kapkeyk-toplami",
@@ -465,7 +477,8 @@
         "value": "6 dona"
       }
     ],
-    "oldPrice": 150000
+    "oldPrice": 150000,
+    "typeId": "dona"
   },
   {
     "id": "makaron-uchligi",
@@ -494,7 +507,8 @@
         "label": "Tarkibi",
         "value": "Bodom uni, tuxum oqi"
       }
-    ]
+    ],
+    "typeId": "quti"
   },
   {
     "id": "parij-makaron-toplami",
@@ -540,7 +554,8 @@
         "label": "Saqlash",
         "value": "+2…+6 °C, 5 kun"
       }
-    ]
+    ],
+    "typeId": "quti"
   },
   {
     "id": "makaron-minorasi",
@@ -565,7 +580,8 @@
         "label": "Soni",
         "value": "7 dona"
       }
-    ]
+    ],
+    "typeId": "quti"
   },
   {
     "id": "shokolad-bolakli-pechenye",
@@ -607,7 +623,8 @@
         "label": "Boshlangʻich quti",
         "value": "4 dona"
       }
-    ]
+    ],
+    "typeId": "dona"
   },
   {
     "id": "yumshoq-markazli-pechenye",
@@ -651,7 +668,8 @@
         "label": "Boshlangʻich quti",
         "value": "4 dona"
       }
-    ]
+    ],
+    "typeId": "dona"
   },
   {
     "id": "uy-pechenyesi",
@@ -677,7 +695,8 @@
         "value": "400 g"
       }
     ],
-    "oldPrice": 45000
+    "oldPrice": 45000,
+    "typeId": "dona"
   },
   {
     "id": "kakaoli-tryufel",
@@ -719,7 +738,8 @@
         "label": "Tarkibi",
         "value": "Qora shokolad, qaymoq, kakao"
       }
-    ]
+    ],
+    "typeId": "quti"
   },
   {
     "id": "yongoqli-tryufel",
@@ -750,7 +770,8 @@
         "label": "Tarkibi",
         "value": "Shokolad, yongʻoq, kokos"
       }
-    ]
+    ],
+    "typeId": "quti"
   },
   {
     "id": "sovga-shokolad-qutisi",
@@ -776,7 +797,8 @@
         "value": "350 g"
       }
     ],
-    "oldPrice": 210000
+    "oldPrice": 210000,
+    "typeId": "quti"
   },
   {
     "id": "rangli-karamellar",
@@ -801,7 +823,8 @@
         "label": "Vazni",
         "value": "300 g"
       }
-    ]
+    ],
+    "typeId": "quti"
   },
   {
     "id": "muzqaymoqli-pechenye-desert",
@@ -826,7 +849,8 @@
         "label": "Vazni",
         "value": "180 g"
       }
-    ]
+    ],
+    "typeId": "porsiya"
   },
   {
     "id": "mevali-desert",
@@ -851,7 +875,8 @@
         "label": "Vazni",
         "value": "200 g"
       }
-    ]
+    ],
+    "typeId": "porsiya"
   },
   {
     "id": "shokoladli-brauni",
@@ -893,7 +918,8 @@
         "label": "Vazni",
         "value": "1 dona — 95 g"
       }
-    ]
+    ],
+    "typeId": "porsiya"
   },
   {
     "id": "oreo-stakan-deserti",
@@ -920,7 +946,8 @@
         "label": "Vazni",
         "value": "220 g"
       }
-    ]
+    ],
+    "typeId": "porsiya"
   },
   {
     "id": "glazurli-donut",
@@ -945,7 +972,8 @@
         "label": "Vazni",
         "value": "75 g"
       }
-    ]
+    ],
+    "typeId": "dona"
   },
   {
     "id": "donut-qutisi",
@@ -971,7 +999,8 @@
         "value": "6 dona"
       }
     ],
-    "oldPrice": 108000
+    "oldPrice": 108000,
+    "typeId": "dona"
   },
   {
     "id": "mevali-tartlar",
@@ -998,6 +1027,7 @@
         "label": "Soni",
         "value": "6 dona"
       }
-    ]
+    ],
+    "typeId": "dona"
   }
 ]

@@ -1,6 +1,6 @@
 # SHIRINLIK
 
-Premium shirinliklar onlayn doʻkoni — mijozlarga namoyish uchun **demo**. Toʻlov olinmaydi, buyurtmalar faqat brauzerda saqlanadi.
+Premium shirinliklar onlayn doʻkoni — mijozlarga namoyish uchun **demo**. Asosiy maqsad — premium shirinliklar katalogini koʻrsatish; boshqaruv uchun [admin panel](#admin-panel) bor.
 
 React 19, TypeScript, Vite, Tailwind CSS 4, React Router (HashRouter), LocalStorage.
 
@@ -45,7 +45,7 @@ Qanday ishlaydi:
 
 - **Suratlar** Unsplash serveridan yuklanadi: internet kerak. Biror surat oʻchirilsa, kartada pushti oʻrinbosar chiqadi, sayt buzilmaydi. Mijozga koʻrsatishdan oldin hamma suratni koʻzdan kechiring yoki oʻz suratlaringizni `public/images/`ga qoʻying.
 - **Demo maʼlumotlar**: narxlar, tarkib, manzil, ish vaqti va “Nega SHIRINLIK” bandidagi vaʼdalar oʻylab topilgan. Haqiqiy doʻkon uchun almashtiring (`src/data/`, `src/config/`).
-- **Backend yoʻq**: buyurtmalar faqat shu brauzerda (LocalStorage) saqlanadi, toʻlov va yetkazib berish yoʻq. Holat (yangi → tayyorlanmoqda) avtomatik oʻzgarmaydi.
+- **Backend yoʻq**: hamma maʼlumot (admin oʻzgarishlari ham) faqat shu brauzerda (LocalStorage) saqlanadi; admin kirishi haqiqiy himoya emas.
 - **Brauzerlar**: Tailwind CSS 4 zamonaviy brauzerlarni talab qiladi (Chrome/Edge 111+, Safari 16.4+, Firefox 128+). Eski Android WebView’da dizayn buzilishi mumkin.
 - **Bitta HTML fayl** `data:`, `blob:` yoki `about:srcdoc` manzilidan ochilsa, router xotirada ishlaydi: sahifalar almashadi, lekin brauzerning “Orqaga” tugmasi va manzil satri ishlamaydi.
 - Linter (ESLint) va haqiqiy qurilmadagi avtomatik testlar hozircha yoʻq.
@@ -59,10 +59,11 @@ Qanday ishlaydi:
 | `#/kategoriyalar` | Kategoriyalar |
 | `#/mahsulot/:slug` | Mahsulot tafsilotlari |
 | `#/qidiruv?q=` | Qidiruv |
-| `#/savatcha` | Savatcha va promokod (`SHIRIN10`) |
-| `#/buyurtma` | Buyurtma berish |
-| `#/profil` | Profil va sevimlilar |
-| `#/buyurtmalar`, `#/buyurtmalar/:id` | Buyurtmalar tarixi |
+| `#/savatcha` | Savatcha va promokod (`SHIRIN10`) — faqat “Tizim → Modullar”da yoqilsa |
+| `#/buyurtma` | Buyurtma berish (shu modul bilan) |
+| `#/profil` | Profil va sevimlilar (shu modul bilan) |
+| `#/buyurtmalar`, `#/buyurtmalar/:id` | Buyurtmalar tarixi (shu modul bilan) |
+| `#/admin` | Admin panel (demo kirish bilan) |
 
 ## Tuzilma
 
@@ -106,9 +107,46 @@ Kodni oʻzgartirish shart emas.
 
 Yetkazish narxi, vaqt oraliqlari va promokodlar: `src/config/shop.ts`.
 
-## Admin panelga tayyorlik
+## Admin panel
 
-Katalog `CatalogRepository` interfeysi orqali yuklanadi (`src/services/catalogRepository.ts`). API qoʻshilganda yangi amalga oshirilishi yoziladi va `Providers`ga beriladi. Serverga oʻtishda narx va buyurtma serverda qayta tekshirilishi shart.
+Manzil: **`/#/admin`** (mahalliy: `http://localhost:5173/#/admin`, Pages: `https://<login>.github.io/<repo>/#/admin`).
+
+**Demo kirish:** login `admin`, parol `shirinlik2026` (`src/config/admin.ts`).
+
+> **Muhim: bu haqiqiy xavfsiz autentifikatsiya emas.** Login va parol sayt kodida ochiq yozilgan, sessiya brauzer LocalStorage’ida 12 soat saqlanadi. Backend yoʻq, shuning uchun kodni koʻrgan har kim kira oladi. Faqat namoyish uchun. Haqiqiy loyihada serverdagi autentifikatsiya va rollar kerak.
+
+Boʻlimlar:
+
+| Boʻlim | Nima qiladi |
+| --- | --- |
+| Boshqaruv paneli | Mahsulot, kategoriya, chegirma soni, narx xulosasi |
+| Mahsulotlar | Qoʻshish, tahrirlash, nusxa olish, oʻchirish, qidiruv; 4 tagacha rasm yuklash; parametr va xususiyatlar |
+| Kategoriyalar | Yaratish, tahrirlash, tartibi, yashirish, oʻchirish (ichida mahsulot boʻlsa boshqasiga koʻchiriladi) |
+| Mahsulot turlari | Yangi mahsulot uchun shablon (birlik, xususiyatlar, parametrlar) — kodsiz yangi tur |
+| Bannerlar | Bosh sahifa bannerlari: rasm, matn, tugma, tartib, yoqish/oʻchirish |
+| Chegirmalar | Foiz; butun doʻkon / kategoriya / mahsulot; sana oraligʻi |
+| Brend va logo | Nom, logotip (favicon ham), telefon, manzil, Telegram, Instagram |
+| Dizayn sozlamalari | Asosiy rang, fon rangi, Liquid Glass shaffofligi va xiraligi, banner rasmi |
+| Statistika | Koʻrishlar, qidiruvlar, kunlik grafik (faqat shu brauzerda) |
+| Tizim | Modullarni yoqish (savatcha, buyurtmalar, profil, sevimlilar), zaxira nusxa (JSON), tiklash |
+
+Hamma oʻzgarish doʻkonda darhol koʻrinadi va LocalStorage’da (`shirinlik:v1:site`, `shirinlik:v1:catalog`) saqlanadi. Standart dizayn oʻzgarmaydi: sozlama kiritilmaguncha asl CSS ishlaydi.
+
+### Cheklovlar
+
+- Maʼlumot **faqat shu brauzerda** saqlanadi. Boshqa qurilma yoki brauzerda admin oʻzgarishlari koʻrinmaydi; mijozga koʻrsatish uchun oʻsha qurilmada tahrirlang yoki “Zaxira nusxa”ni koʻchiring.
+- LocalStorage ≈ 5 MB. Yuklangan rasmlar avtomatik kichraytiriladi, lekin juda koʻp rasm joyni toʻldirishi mumkin; “Tizim” boʻlimida band hajm koʻrsatiladi. Saqlab boʻlmasa, xabar chiqadi.
+- Yuklangan rasm bazasi brauzer ichida: mahsulot tahrirlanganda yoki zaxira nusxada ham saqlanadi, lekin boshqa qurilmaga oʻtmaydi.
+- Standart logo rangi asosiy rangga moslashmaydi: oʻz logotipingizni yuklang.
+- Savatcha va buyurtma kodi saqlangan, lekin standart holatda yashirin (“Tizim” → Modullar).
+
+### Yangi admin moduli qoʻshish
+
+1. `src/admin/pages/` ichida sahifa komponentini yozing.
+2. `src/admin/modules/index.tsx` roʻyxatiga bitta qator qoʻshing (`id`, `path`, `label`, `icon`, `element`, `group`). Menyu va marshrut avtomatik paydo boʻladi.
+3. Doʻkonda koʻrinadigan yangi imkoniyat boʻlsa, `src/config/siteDefaults.ts` dagi `featureList`ga qoʻshing va `useFeature('id')` bilan tekshiring.
+
+Katalog `CatalogRepository` interfeysi orqali yuklanadi (`src/services/catalogRepository.ts`): serverga oʻtishda yangi amalga oshirish yoziladi.
 
 ## Suratlar
 

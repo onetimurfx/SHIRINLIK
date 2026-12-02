@@ -1,47 +1,64 @@
-import { Clock3, Copy, Gift, Leaf, Plus, Truck } from 'lucide-react'
+import { ArrowUpRight, Clock3, Copy, Gift, Leaf, PenLine, Plus } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useAddToCart } from '../components/product/useAddToCart'
 import { ProductGrid } from '../components/product/ProductGrid'
 import { Photo } from '../components/ui/Photo'
 import { Price } from '../components/ui/Price'
 import { SectionHeader } from '../components/ui/SectionHeader'
-import { promoCodes, shop } from '../config/shop'
+import { promoCodes } from '../config/shop'
 import { home } from '../config/home'
+import { defaultSite } from '../config/siteDefaults'
 import { discountPercent, filterProducts, isAvailable, sortProducts } from '../domain/catalog'
 import { useTitle } from '../hooks/useTitle'
-import { formatPrice } from '../lib/format'
 import { useCatalog } from '../store/CatalogProvider'
+import { useSite } from '../store/SiteProvider'
 import { useToast } from '../store/ToastProvider'
+
+function BannerLink({ to, className, children }: { to: string; className: string; children: ReactNode }) {
+  if (/^https?:\/\//i.test(to))
+    return <a href={to} target="_blank" rel="noreferrer" className={className}>{children}</a>
+  return <Link to={to.startsWith('/') ? to : '/katalog'} className={className}>{children}</Link>
+}
 
 function Hero() {
   const { products } = useCatalog()
+  const { banners: all, features } = useSite().site
   const addToCart = useAddToCart()
+  const [index, setIndex] = useState(0)
+  const active = all.filter((b) => b.active).sort((x, y) => x.order - y.order)
+  const banners = active.length > 0 ? active : defaultSite().banners
+  const banner = banners[index % banners.length] ?? banners[0]!
   const featured = products.find((p) => p.id === home.featuredProductId && isAvailable(p)) ?? sortProducts(filterProducts(products, { onlyAvailable: true }), 'popular')[0]
+  const hasDeals = products.some((p) => discountPercent(p) > 0)
 
   return (
     <section className="shell grid items-center gap-7 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
-      <div className="order-last text-center lg:order-first lg:text-left">
-        <h1 className="mx-auto max-w-xl text-[clamp(2.6rem,10vw,5rem)] leading-[1.02] font-bold text-berry-900 lg:mx-0">
-          {home.title}
-        </h1>
-        <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed text-muted lg:mx-0">{home.subtitle}</p>
+      <div key={banner.id} className="page-enter order-last text-center lg:order-first lg:text-left">
+        <h1 className="mx-auto max-w-xl text-[clamp(2.6rem,10vw,5rem)] leading-[1.02] font-bold text-berry-900 lg:mx-0">{banner.title}</h1>
+        {banner.subtitle && <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed text-muted lg:mx-0">{banner.subtitle}</p>}
         <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-          <Link to="/katalog" className="btn btn-primary px-8!">Katalogni ochish</Link>
-          <Link to="/katalog?chegirma=1" className="btn btn-glass">Chegirmalarni koʻrish</Link>
+          <BannerLink to={banner.buttonLink} className="btn btn-primary px-8!">{banner.buttonLabel || 'Katalogni ochish'}</BannerLink>
+          {hasDeals && <Link to="/katalog?chegirma=1" className="btn btn-glass">Chegirmalarni koʻrish</Link>}
         </div>
-        <p className="mt-7 text-sm text-muted">
-          {formatPrice(shop.freeDeliveryFrom)}dan boshlab yetkazib berish bepul
-        </p>
+        {banners.length > 1 && (
+          <div className="mt-7 flex justify-center gap-2 lg:justify-start" role="group" aria-label="Bannerlar">
+            {banners.map((b, i) => (
+              <button key={b.id} type="button" aria-label={`${i + 1}-banner: ${b.title}`} aria-current={b === banner} onClick={() => setIndex(i)} className={`h-2.5 rounded-full transition-all duration-300 ${b === banner ? 'w-8 bg-berry-600' : 'w-2.5 bg-berry-300'}`} />
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="relative mx-auto w-full max-w-xl pb-10">
         {/* Qandolatxona vitrinasi shaklidagi arka */}
         <Photo
-          src={home.heroImage}
-          alt={home.heroImageAlt}
+          key={banner.id}
+          src={banner.image}
+          alt={banner.title}
           priority
           sizes="(min-width: 1024px) 560px, 92vw"
-          className="aspect-[1/0.92] rounded-t-[999px] lg:aspect-[4/4.4] rounded-b-[2.5rem] border-[6px] border-white/70 shadow-2xl shadow-berry-900/20"
+          className="page-enter aspect-[1/0.92] rounded-t-[999px] rounded-b-[2.5rem] border-[6px] border-white/70 shadow-2xl shadow-berry-900/20 lg:aspect-[4/4.4]"
         />
         {featured && (
           <div className="hero-lens glass absolute right-3 bottom-0 left-3 flex items-center gap-3 rounded-[2rem] p-3 sm:right-auto sm:-left-4 sm:w-[22rem]">
@@ -50,9 +67,15 @@ function Hero() {
               <Link to={`/mahsulot/${featured.slug}`} className="block truncate font-semibold hover:text-berry-600">{featured.name}</Link>
               <Price value={featured.price} old={featured.oldPrice} className="mt-0.5 text-sm" />
             </div>
-            <button type="button" className="icon-btn bg-berry-600 text-white hover:bg-berry-700" aria-label={`${featured.name}ni savatchaga qoʻshish`} onClick={() => addToCart(featured)}>
-              <Plus size={21} aria-hidden />
-            </button>
+            {features.cart ? (
+              <button type="button" className="icon-btn bg-berry-600 text-white hover:bg-berry-700" aria-label={`${featured.name}ni savatchaga qoʻshish`} onClick={() => addToCart(featured)}>
+                <Plus size={21} aria-hidden />
+              </button>
+            ) : (
+              <Link to={`/mahsulot/${featured.slug}`} className="icon-btn bg-berry-600 text-white hover:bg-berry-700" aria-label={`${featured.name}: batafsil`}>
+                <ArrowUpRight size={21} aria-hidden />
+              </Link>
+            )}
           </div>
         )}
       </div>
@@ -87,7 +110,7 @@ function Deals() {
   const deals = filterProducts(products, { onlyDiscounted: true, onlyAvailable: true })
     .sort((a, b) => discountPercent(b) - discountPercent(a))
     .slice(0, 4)
-  const promo = promoCodes[0]
+  const promo = useSite().site.features.cart ? promoCodes[0] : undefined
   if (deals.length === 0) return null
 
   const copy = async (code: string) => {
@@ -128,7 +151,7 @@ function Deals() {
 const advantages = [
   { icon: Clock3, title: 'Buyurtma kuni tayyorlanadi', text: 'Shirinliklar oldindan uzoq saqlanmaydi.' },
   { icon: Leaf, title: 'Tabiiy masalliqlar', text: 'Sariyogʻ, qaymoq, haqiqiy shokolad va mevalar.' },
-  { icon: Truck, title: 'Qulay vaqtda yetkazish', text: 'Sana va vaqt oraligʻini oʻzingiz tanlaysiz.' },
+  { icon: PenLine, title: 'Qoʻlda bezatiladi', text: 'Har bir tort va desert alohida bezatiladi.' },
   { icon: Gift, title: 'Sovgʻaga tayyor qadoq', text: 'Mustahkam quti va tabriknoma imkoniyati.' },
 ]
 
