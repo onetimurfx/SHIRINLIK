@@ -8,11 +8,11 @@ export const DEFAULT_THEME = { primary: '#b5144e', background: '#fff6ec', glassO
 export const featureList: { id: FeatureId; label: string; description: string }[] = [
   { id: 'cart', label: 'Savatcha', description: 'Mahsulotni savatchaga qoʻshish va buyurtma berish tugmalari.' },
   { id: 'orders', label: 'Buyurtmalar tarixi', description: 'Buyurtma berish sahifasi va buyurtmalar roʻyxati.' },
-  { id: 'profile', label: 'Profil', description: 'Xaridor profili va sevimlilar sahifasi.' },
-  { id: 'favorites', label: 'Sevimlilar', description: 'Mahsulot kartasidagi yurakcha tugmasi.' },
+  { id: 'favorites', label: 'Sevimlilar', description: 'Mahsulot kartasidagi yurakcha tugmasi va profildagi sevimlilar roʻyxati.' },
 ]
 
-export const defaultFeatures = (): Features => ({ cart: false, orders: false, profile: false, favorites: false })
+/** `profile` doim yoqilgan: Profil sahifasi pastki menyuning doimiy boʻlimi (admin uni oʻchira olmaydi). */
+export const defaultFeatures = (): Features => ({ cart: false, orders: false, profile: true, favorites: false })
 
 export const defaultSite = (): SiteSettings => ({
   brand: {

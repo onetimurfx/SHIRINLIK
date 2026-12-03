@@ -1,7 +1,5 @@
-import { House, LayoutGrid, Search, ShoppingBag, Store, UserRound, type LucideIcon } from 'lucide-react'
+import { House, Search, Store, UserRound, type LucideIcon } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
-import { useCart } from '../../store/CartProvider'
-import { useSite } from '../../store/SiteProvider'
 
 interface Tab {
   to: string
@@ -12,15 +10,12 @@ interface Tab {
 
 export function TabBar() {
   const { pathname } = useLocation()
-  const { count } = useCart()
-  const { features } = useSite().site
+  // Pastki menyu doim 4 ta boʻlim: savatcha va buyurtmalarga sarlavhadagi tugma orqali kiriladi.
   const tabs: Tab[] = [
     { to: '/', label: 'Bosh', icon: House, match: ['/'] },
     { to: '/katalog', label: 'Katalog', icon: Store, match: ['/katalog', '/mahsulot'] },
-    { to: '/kategoriyalar', label: 'Toifalar', icon: LayoutGrid, match: ['/kategoriyalar'] },
     { to: '/qidiruv', label: 'Qidiruv', icon: Search, match: ['/qidiruv'] },
-    ...(features.cart ? [{ to: '/savatcha', label: 'Savatcha', icon: ShoppingBag, match: ['/savatcha', '/buyurtma'] }] : []),
-    ...(features.profile || features.orders ? [{ to: features.profile ? '/profil' : '/buyurtmalar', label: 'Profil', icon: UserRound, match: ['/profil', '/buyurtmalar'] }] : []),
+    { to: '/profil', label: 'Profil', icon: UserRound, match: ['/profil', '/buyurtmalar'] },
   ]
   const section = `/${pathname.split('/')[1] ?? ''}`
   const active = tabs.findIndex((t) => t.match.includes(section))
@@ -38,12 +33,6 @@ export function TabBar() {
             >
               <span className="relative">
                 <Icon size={21} aria-hidden />
-                {to === '/savatcha' && count > 0 && (
-                  <span key={count} className="bump absolute -top-2 -right-3 grid h-[1.15rem] min-w-[1.15rem] place-items-center rounded-full bg-berry-600 px-1 text-[0.65rem] text-white">
-                    <span className="sr-only">Savatchada </span>
-                    {count}
-                  </span>
-                )}
               </span>
               {label}
             </Link>

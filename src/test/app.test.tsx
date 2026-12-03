@@ -30,7 +30,7 @@ describe('sahifalar', () => {
     ['/', 'Bayramingiz shirin boshlansin'],
     ['/katalog', 'Katalog'],
     ['/katalog/tortlar', 'Tortlar'],
-    ['/kategoriyalar', 'Kategoriyalar'],
+    ['/kategoriyalar', 'Katalog'],
     ['/mahsulot/sariyogli-kruassan', 'Sariyogʻli kruassan'],
     ['/qidiruv', 'Qidiruv'],
     ['/savatcha', 'Savatcha'],

@@ -1,5 +1,6 @@
 import { SearchX } from 'lucide-react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { CategoryRail } from '../components/catalog/CategoryRail'
 import { ProductGrid } from '../components/product/ProductGrid'
 import { EmptyState } from '../components/ui/EmptyState'
 import { filterProducts, isSortKey, sortLabels, sortProducts, type SortKey } from '../domain/catalog'
@@ -21,6 +22,8 @@ export function CatalogPage() {
   const onlyAvailable = params.get('mavjud') === '1'
   const onlyDiscounted = params.get('chegirma') === '1'
   const result = sortProducts(filterProducts(products, { categoryId: category?.id, onlyAvailable, onlyDiscounted }), sort)
+  const counts: Record<string, number> = {}
+  for (const p of products) counts[p.categoryId] = (counts[p.categoryId] ?? 0) + 1
   const query = params.toString() ? `?${params}` : ''
 
   const setParam = (key: string, value: string | null) => {
@@ -35,18 +38,9 @@ export function CatalogPage() {
       <h1 className="text-4xl text-berry-900 sm:text-6xl">{category?.name ?? 'Katalog'}</h1>
       <p className="mt-2 text-muted">{category?.description ?? 'Barcha shirinliklar bir joyda'}</p>
 
-      <nav aria-label="Kategoriya boʻyicha saralash" className="scroll-row mt-4 gap-2 lg:flex-wrap">
-        <Link to={`/katalog${query}`} replace className={`chip ${category ? '' : 'chip-active'}`} aria-current={category ? undefined : 'page'}>
-          Hammasi
-        </Link>
-        {categories.map((c) => (
-          <Link key={c.id} to={`/katalog/${c.slug}${query}`} replace className={`chip ${c.id === category?.id ? 'chip-active' : ''}`} aria-current={c.id === category?.id ? 'page' : undefined}>
-            {c.name}
-          </Link>
-        ))}
-      </nav>
+      <CategoryRail categories={categories} counts={counts} total={products.length} activeId={category?.id} query={query} />
 
-      <div className="glass mt-1 mb-5 flex flex-wrap items-center gap-2 rounded-[1.75rem] p-2.5">
+      <div className="glass mt-3 mb-5 flex flex-wrap items-center gap-2 rounded-[1.75rem] p-2.5">
         <button type="button" className={`chip ${onlyAvailable ? 'chip-active' : ''}`} aria-pressed={onlyAvailable} onClick={() => setParam('mavjud', onlyAvailable ? null : '1')}>
           Faqat mavjud
         </button>

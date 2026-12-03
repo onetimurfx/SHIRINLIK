@@ -87,7 +87,7 @@ function Categories() {
   const { categories } = useCatalog()
   return (
     <section className="shell mt-14 sm:mt-20">
-      <SectionHeader title="Kategoriyalar" link={{ to: '/kategoriyalar', label: 'Hammasi' }} />
+      <SectionHeader title="Kategoriyalar" link={{ to: '/katalog', label: 'Katalog' }} />
       <ul className="scroll-row gap-4 lg:mx-0! lg:grid! lg:grid-cols-8 lg:px-0!">
         {categories.map((c) => (
           <li key={c.id} className="w-24 sm:w-28 lg:w-auto">
@@ -149,7 +149,7 @@ function Deals() {
 }
 
 const advantages = [
-  { icon: Clock3, title: 'Buyurtma kuni tayyorlanadi', text: 'Shirinliklar oldindan uzoq saqlanmaydi.' },
+  { icon: Clock3, title: 'Yangi tayyorlanadi', text: 'Shirinliklar oldindan uzoq saqlanmaydi.' },
   { icon: Leaf, title: 'Tabiiy masalliqlar', text: 'Sariyogʻ, qaymoq, haqiqiy shokolad va mevalar.' },
   { icon: PenLine, title: 'Qoʻlda bezatiladi', text: 'Har bir tort va desert alohida bezatiladi.' },
   { icon: Gift, title: 'Sovgʻaga tayyor qadoq', text: 'Mustahkam quti va tabriknoma imkoniyati.' },

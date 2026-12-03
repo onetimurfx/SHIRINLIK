@@ -22,8 +22,11 @@ describe('sayt sozlamalari', () => {
     expect(normalizeSite({ theme: { primary: 'qizil', glassOpacity: 999 } }).theme.primary).toBe(defaultSite().theme.primary)
     expect(normalizeSite({ theme: { glassOpacity: 999 } }).theme.glassOpacity).toBeLessThanOrEqual(100)
   })
-  it('savatcha va boshqa modullar standart oʻchiq', () => {
-    expect(Object.values(defaultSite().features).every((v) => v === false)).toBe(true)
+  it('savatcha va buyurtmalar standart oʻchiq, profil doim yoqilgan', () => {
+    const f = defaultSite().features
+    expect([f.cart, f.orders]).toEqual([false, false])
+    expect(f.profile).toBe(true)
+    expect(normalizeSite({ features: { profile: false } }).features.profile).toBe(true)
   })
   it('buzilgan katalog null qaytaradi', () => {
     expect(normalizeCatalog(null)).toBeNull()

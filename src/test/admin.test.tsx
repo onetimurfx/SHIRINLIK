@@ -28,11 +28,10 @@ async function login(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe('xaridor interfeysi (standart)', () => {
-  it('savatcha, buyurtma va profil tugmalari yoʻq, katalog bor', async () => {
+  it('savatcha va buyurtma tugmalari yoʻq, katalog bor', async () => {
     open('/')
     await h1('Bayramingiz shirin boshlansin')
     expect(screen.queryByRole('link', { name: /savatcha/i })).toBeNull()
-    expect(screen.queryByRole('link', { name: /profil/i })).toBeNull()
     expect(screen.getAllByRole('link', { name: /katalog/i }).length).toBeGreaterThan(0)
   })
   it('mahsulot sahifasida “savatchaga” tugmasi yoʻq', async () => {

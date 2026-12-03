@@ -56,12 +56,12 @@ Qanday ishlaydi:
 | --- | --- |
 | `#/` | Bosh sahifa |
 | `#/katalog`, `#/katalog/:kategoriya` | Katalog, filtr va saralash |
-| `#/kategoriyalar` | Kategoriyalar |
+| `#/kategoriyalar` | Eski havola: `#/katalog` ga yoʻnaltiriladi (toifalar katalog ichida) |
 | `#/mahsulot/:slug` | Mahsulot tafsilotlari |
 | `#/qidiruv?q=` | Qidiruv |
 | `#/savatcha` | Savatcha va promokod (`SHIRIN10`) — faqat “Tizim → Modullar”da yoqilsa |
 | `#/buyurtma` | Buyurtma berish (shu modul bilan) |
-| `#/profil` | Profil va sevimlilar (shu modul bilan) |
+| `#/profil` | Profil (ism, telefon, manzil), demo “Admin panel” tugmasi; “Sevimlilar” moduli yoqilsa — sevimlilar roʻyxati |
 | `#/buyurtmalar`, `#/buyurtmalar/:id` | Buyurtmalar tarixi (shu modul bilan) |
 | `#/admin` | Admin panel (demo kirish bilan) |
 
@@ -128,7 +128,7 @@ Boʻlimlar:
 | Brend va logo | Nom, logotip (favicon ham), telefon, manzil, Telegram, Instagram |
 | Dizayn sozlamalari | Asosiy rang, fon rangi, Liquid Glass shaffofligi va xiraligi, banner rasmi |
 | Statistika | Koʻrishlar, qidiruvlar, kunlik grafik (faqat shu brauzerda) |
-| Tizim | Modullarni yoqish (savatcha, buyurtmalar, profil, sevimlilar), zaxira nusxa (JSON), tiklash |
+| Tizim | Modullarni yoqish (savatcha, buyurtmalar, sevimlilar), zaxira nusxa (JSON), tiklash |
 
 Hamma oʻzgarish doʻkonda darhol koʻrinadi va LocalStorage’da (`shirinlik:v1:site`, `shirinlik:v1:catalog`) saqlanadi. Standart dizayn oʻzgarmaydi: sozlama kiritilmaguncha asl CSS ishlaydi.
 

@@ -1,4 +1,4 @@
-import { ChevronRight, ClipboardList, Heart } from 'lucide-react'
+import { ChevronRight, ClipboardList, Heart, ShieldCheck } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { ProductGrid } from '../components/product/ProductGrid'
@@ -11,6 +11,7 @@ import { useTitle } from '../hooks/useTitle'
 import { useCart } from '../store/CartProvider'
 import { useCatalog } from '../store/CatalogProvider'
 import { useToast } from '../store/ToastProvider'
+import { useSite } from '../store/SiteProvider'
 import { useUser } from '../store/UserProvider'
 
 export function ProfilePage() {
@@ -18,6 +19,8 @@ export function ProfilePage() {
   const { clear } = useCart()
   const { products } = useCatalog()
   const toast = useToast()
+  const { features } = useSite().site
+  const showOrders = features.orders || features.cart
   const [draft, setDraft] = useState(profile)
   const [phoneError, setPhoneError] = useState('')
   useTitle('Profil')
@@ -49,11 +52,21 @@ export function ProfilePage() {
           <button type="submit" className="btn btn-primary">Saqlash</button>
         </form>
         <div className="space-y-4">
-          <Link to="/buyurtmalar" className="glass flex items-center gap-4 rounded-[2rem] p-5">
-            <span className="grid size-12 place-items-center rounded-2xl bg-white text-berry-600"><ClipboardList aria-hidden /></span>
+          {showOrders && (
+            <Link to="/buyurtmalar" className="glass flex items-center gap-4 rounded-[2rem] p-5">
+              <span className="grid size-12 place-items-center rounded-2xl bg-white text-berry-600"><ClipboardList aria-hidden /></span>
+              <span className="flex-1">
+                <span className="block font-semibold">Buyurtmalar tarixi</span>
+                <span className="text-sm text-muted">{orders.length} ta buyurtma</span>
+              </span>
+              <ChevronRight aria-hidden className="text-muted" />
+            </Link>
+          )}
+          <Link to="/admin" className="glass flex items-center gap-4 rounded-[2rem] p-5">
+            <span className="grid size-12 place-items-center rounded-2xl bg-white text-berry-600"><ShieldCheck aria-hidden /></span>
             <span className="flex-1">
-              <span className="block font-semibold">Buyurtmalar tarixi</span>
-              <span className="text-sm text-muted">{orders.length} ta buyurtma</span>
+              <span className="block font-semibold">Admin panel</span>
+              <span className="text-sm text-muted">Demo: boshqaruv paneliga kirish</span>
             </span>
             <ChevronRight aria-hidden className="text-muted" />
           </Link>
@@ -61,23 +74,25 @@ export function ProfilePage() {
             <p className="mb-3 text-sm text-muted">Maʼlumotlar faqat shu brauzerda saqlanadi.</p>
             <ConfirmButton
               label="Maʼlumotlarni oʻchirish"
-              question="Profil, savatcha, sevimlilar va buyurtmalar oʻchirilsinmi?"
+              question={showOrders ? 'Profil, savatcha, sevimlilar va buyurtmalar oʻchirilsinmi?' : 'Profil va sevimlilar oʻchirilsinmi?'}
               confirmLabel="Ha, oʻchirish"
               onConfirm={() => { clearAll(); clear(); toast('Maʼlumotlar oʻchirildi') }}
             />
           </div>
         </div>
       </div>
-      <section className="mt-12">
-        <SectionHeader title="Sevimlilar" />
-        {liked.length > 0 ? (
-          <ProductGrid products={liked} />
-        ) : (
-          <EmptyState icon={Heart} title="Sevimlilar boʻsh" text="Mahsulotdagi yurakchani bosing, u shu yerda saqlanadi.">
-            <Link to="/katalog" className="btn btn-primary">Katalogni ochish</Link>
-          </EmptyState>
-        )}
-      </section>
+      {features.favorites && (
+        <section className="mt-12">
+          <SectionHeader title="Sevimlilar" />
+          {liked.length > 0 ? (
+            <ProductGrid products={liked} />
+          ) : (
+            <EmptyState icon={Heart} title="Sevimlilar boʻsh" text="Mahsulotdagi yurakchani bosing, u shu yerda saqlanadi.">
+              <Link to="/katalog" className="btn btn-primary">Katalogni ochish</Link>
+            </EmptyState>
+          )}
+        </section>
+      )}
     </div>
   )
 }

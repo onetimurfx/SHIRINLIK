@@ -461,7 +461,7 @@
     "price": 129000,
     "unit": "quti",
     "shortDescription": "Olti xil taʼm bitta qutida.",
-    "description": "Olti xil bezak va taʼmdagi kapkeyklar. Sovgʻa qutisida yetkaziladi.",
+    "description": "Olti xil bezak va taʼmdagi kapkeyklar. Sovgʻa qutisida taqdim etiladi.",
     "images": [
       "https://images.unsplash.com/photo-1771016833998-358dc4cab681"
     ],
@@ -834,7 +834,7 @@
     "price": 45000,
     "unit": "porsiya",
     "shortDescription": "Iliq pechenye ustida muzqaymoq.",
-    "description": "Shokoladli pechenye va vanilli muzqaymoq. Sovutgichli sumkada yetkaziladi.",
+    "description": "Shokoladli pechenye va vanilli muzqaymoq. Sovutgichli sumkada taqdim etiladi.",
     "images": [
       "https://images.unsplash.com/photo-1551024506-0bccd828d307"
     ],

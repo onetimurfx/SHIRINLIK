@@ -9,7 +9,7 @@ const handle = (v: string) => v.trim().replace(/^@/, '')
 export function Footer() {
   const { categories } = useCatalog()
   const { brand, features } = useSite().site
-  const links = [...navLinks(features), ...(features.profile ? [{ to: '/profil', label: 'Profil' }] : [])]
+  const links = [...navLinks(features), { to: '/qidiruv', label: 'Qidiruv' }, { to: '/profil', label: 'Profil' }]
   return (
     <footer className="shell mt-20 pb-6">
       <div className="glass grid gap-8 rounded-[2.25rem] p-7 sm:grid-cols-2 sm:p-10 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">

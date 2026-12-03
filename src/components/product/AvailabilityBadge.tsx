@@ -2,7 +2,7 @@ import type { Product } from '../../domain/types'
 
 export function availabilityText(product: Product): string {
   if (product.availability === 'out_of_stock') return 'Hozircha mavjud emas'
-  if (product.availability === 'preorder') return `Oldindan buyurtma, ${Math.max(product.leadDays, 1)} kun`
+  if (product.availability === 'preorder') return `Oldindan tayyorlanadi, ${Math.max(product.leadDays, 1)} kun`
   return product.leadDays > 0 ? `Mavjud, ${product.leadDays} kunda tayyor` : 'Mavjud'
 }
 

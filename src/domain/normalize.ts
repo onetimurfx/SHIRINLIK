@@ -69,7 +69,8 @@ export function normalizeSite(raw: unknown): SiteSettings {
     : d.productTypes
 
   const features = defaultFeatures()
-  for (const id of Object.keys(features) as FeatureId[]) features[id] = f[id] === true
+  for (const id of Object.keys(features) as FeatureId[]) if (typeof f[id] === 'boolean') features[id] = f[id]
+  features.profile = true
 
   return {
     brand: {
