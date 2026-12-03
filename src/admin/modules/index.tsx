@@ -1,4 +1,4 @@
-import { BarChart3, FolderTree, Gift, LayoutDashboard, Package, Palette, Percent, Settings2, Shapes, Store, type LucideIcon } from 'lucide-react'
+import { BarChart3, ClipboardList, FolderTree, Gift, LayoutDashboard, Package, Palette, Percent, Settings2, Shapes, Store, type LucideIcon } from 'lucide-react'
 import type { ReactElement } from 'react'
 import { BannersPage } from '../pages/BannersPage'
 import { BrandPage } from '../pages/BrandPage'
@@ -6,6 +6,7 @@ import { CategoriesAdminPage } from '../pages/CategoriesAdminPage'
 import { DashboardPage } from '../pages/DashboardPage'
 import { DesignPage } from '../pages/DesignPage'
 import { DiscountsPage } from '../pages/DiscountsPage'
+import { OrdersAdminPage } from '../pages/OrdersAdminPage'
 import { ProductsAdminPage } from '../pages/ProductsAdminPage'
 import { StatsPage } from '../pages/StatsPage'
 import { SystemPage } from '../pages/SystemPage'
@@ -28,6 +29,7 @@ export interface AdminModule {
 export const adminModules: AdminModule[] = [
   { id: 'dashboard', path: '', label: 'Boshqaruv paneli', icon: LayoutDashboard, element: <DashboardPage />, group: 'main' },
   { id: 'products', path: 'mahsulotlar', label: 'Mahsulotlar', icon: Package, element: <ProductsAdminPage />, group: 'main' },
+  { id: 'orders', path: 'buyurtmalar', label: 'Buyurtmalar', icon: ClipboardList, element: <OrdersAdminPage />, group: 'main' },
   { id: 'categories', path: 'kategoriyalar', label: 'Kategoriyalar', icon: FolderTree, element: <CategoriesAdminPage />, group: 'main' },
   { id: 'types', path: 'turlar', label: 'Mahsulot turlari', icon: Shapes, element: <TypesPage />, group: 'main' },
   { id: 'banners', path: 'bannerlar', label: 'Bannerlar', icon: Gift, element: <BannersPage />, group: 'store' },

@@ -10,6 +10,7 @@ export function navLinks(features: Features): NavLink[] {
   return [
     { to: '/', label: 'Bosh sahifa' },
     { to: '/katalog', label: 'Katalog' },
+    ...(features.quickOrder ? [{ to: '/tezkor-buyurtma', label: 'Tezkor buyurtma' }] : []),
     ...(features.orders ? [{ to: '/buyurtmalar', label: 'Buyurtmalar' }] : []),
   ]
 }

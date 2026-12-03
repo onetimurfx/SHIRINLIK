@@ -2,18 +2,22 @@ import { ArrowUpRight, Clock3, Copy, Gift, Leaf, PenLine, Plus } from 'lucide-re
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useAddToCart } from '../components/product/useAddToCart'
-import { ProductGrid } from '../components/product/ProductGrid'
+import { Marquee } from '../components/product/Marquee'
 import { Photo } from '../components/ui/Photo'
 import { Price } from '../components/ui/Price'
 import { SectionHeader } from '../components/ui/SectionHeader'
 import { promoCodes } from '../config/shop'
 import { home } from '../config/home'
 import { defaultSite } from '../config/siteDefaults'
-import { discountPercent, filterProducts, isAvailable, sortProducts } from '../domain/catalog'
+import { bestSellers, discountPercent, filterProducts, isAvailable, sortProducts } from '../domain/catalog'
+import type { Product } from '../domain/types'
 import { useTitle } from '../hooks/useTitle'
 import { useCatalog } from '../store/CatalogProvider'
 import { useSite } from '../store/SiteProvider'
 import { useToast } from '../store/ToastProvider'
+import { useUser } from '../store/UserProvider'
+
+const SECTION_LIMIT = 10
 
 function BannerLink({ to, className, children }: { to: string; className: string; children: ReactNode }) {
   if (/^https?:\/\//i.test(to))
@@ -104,12 +108,13 @@ function Categories() {
   )
 }
 
+/** Chegirmadagilar: rangli quti, promokod (savatcha yoqilgan boʻlsa) va avtomatik lenta. */
 function Deals() {
   const { products } = useCatalog()
   const toast = useToast()
   const deals = filterProducts(products, { onlyDiscounted: true, onlyAvailable: true })
     .sort((a, b) => discountPercent(b) - discountPercent(a))
-    .slice(0, 4)
+    .slice(0, SECTION_LIMIT)
   const promo = useSite().site.features.cart ? promoCodes[0] : undefined
   if (deals.length === 0) return null
 
@@ -123,12 +128,12 @@ function Deals() {
   }
 
   return (
-    <section className="shell mt-16 sm:mt-24">
+    <section className="shell mt-12 sm:mt-20" aria-labelledby="home-deals">
       <div className="on-berry rounded-[2.5rem] bg-linear-to-br from-berry-500 via-berry-600 to-berry-900 p-3 shadow-2xl shadow-berry-900/30 sm:p-8">
         <div className="flex flex-col gap-5 px-3 pt-4 pb-6 text-white sm:px-0 sm:pt-0 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2 className="text-[2rem] sm:text-5xl">Chegirmadagi shirinliklar</h2>
-            <Link to="/katalog?chegirma=1" className="mt-3 inline-block font-semibold underline underline-offset-4">Barcha chegirmalar</Link>
+            <h2 id="home-deals" className="text-[2rem] sm:text-5xl">Chegirmadagilar</h2>
+            <Link to="/katalog?chegirma=1" className="mt-3 inline-block font-semibold underline underline-offset-4">Hammasi</Link>
           </div>
           {promo && (
             <div className="flex items-center gap-3 rounded-[1.75rem] border border-white/35 bg-white/15 p-2 pl-5 backdrop-blur-xl">
@@ -142,9 +147,37 @@ function Deals() {
             </div>
           )}
         </div>
-        <ProductGrid products={deals} />
+        <Marquee products={deals} speed={34} label="Chegirmadagi mahsulotlar" inset />
       </div>
     </section>
+  )
+}
+
+/** Bosh sahifadagi bitta gorizontal boʻlim: sarlavha, “Hammasi” havolasi va mustaqil lenta. */
+function Rail({ id, title, to, products, speed }: { id: string; title: string; to: string; products: Product[]; speed: number }) {
+  if (products.length === 0) return null
+  return (
+    <section className="shell mt-12 sm:mt-20" aria-labelledby={id} data-section={id}>
+      <SectionHeader title={title} link={{ to, label: 'Hammasi' }} id={id} />
+      <Marquee products={products} speed={speed} label={title} />
+    </section>
+  )
+}
+
+function ProductSections() {
+  const { products } = useCatalog()
+  const { orders } = useUser()
+  const available = filterProducts(products, { onlyAvailable: true })
+  const take = (list: Product[]) => list.slice(0, SECTION_LIMIT)
+  return (
+    <>
+      <Deals />
+      <Rail id="home-popular" title="Mashhur mahsulotlar" to="/katalog?saralash=popular" products={take(sortProducts(products, 'popular'))} speed={28} />
+      {/* Haqiqiy sotuv maʼlumoti (adminda kiritilgan yoki shu brauzerdagi buyurtmalar) boʻlmasa, boʻlim koʻrinmaydi. */}
+      <Rail id="home-bestsellers" title="Eng koʻp sotilganlar" to="/katalog?saralash=sold" products={bestSellers(products, orders, SECTION_LIMIT)} speed={32} />
+      <Rail id="home-cheapest" title="Eng arzonlari" to="/katalog?saralash=price_asc" products={take(sortProducts(available, 'price_asc'))} speed={26} />
+      <Rail id="home-new" title="Yangi mahsulotlar" to="/katalog?saralash=new" products={take(sortProducts(products, 'new'))} speed={30} />
+    </>
   )
 }
 
@@ -156,21 +189,12 @@ const advantages = [
 ]
 
 export function HomePage() {
-  const { products } = useCatalog()
   useTitle()
   return (
     <>
       <Hero />
+      <ProductSections />
       <Categories />
-      <section className="shell mt-12 sm:mt-20">
-        <SectionHeader title="Mashhur mahsulotlar" link={{ to: '/katalog?saralash=popular', label: 'Katalog' }} />
-        <ProductGrid products={sortProducts(products, 'popular').slice(0, 8)} />
-      </section>
-      <Deals />
-      <section className="shell mt-16 sm:mt-24">
-        <SectionHeader title="Yangi mahsulotlar" link={{ to: '/katalog?saralash=new', label: 'Hammasi' }} />
-        <ProductGrid products={sortProducts(products, 'new').slice(0, 4)} />
-      </section>
       <section className="shell mt-16 sm:mt-24">
         <SectionHeader title="Nega SHIRINLIK" />
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">

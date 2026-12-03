@@ -24,12 +24,12 @@ const enable = (features: Record<string, boolean>) =>
 const stored = (key: string) => JSON.parse(window.localStorage.getItem(`shirinlik:v1:${key}`) ?? 'null')
 
 describe('pastki menyu', () => {
-  it('aynan 4 ta boʻlim: Bosh, Katalog, Qidiruv, Profil', async () => {
+  it('aynan 5 ta boʻlim: Bosh, Katalog, Tezkor, Savatcha, Profil', async () => {
     open('/')
     await h1('Bayramingiz shirin boshlansin')
     const tabs = within(screen.getByRole('navigation', { name: 'Pastki menyu' })).getAllByRole('link')
-    expect(tabs.map((a) => a.textContent)).toEqual(['Bosh', 'Katalog', 'Qidiruv', 'Profil'])
-    expect(tabs.map((a) => a.getAttribute('href'))).toEqual(['/', '/katalog', '/qidiruv', '/profil'])
+    expect(tabs.map((a) => a.textContent)).toEqual(['Bosh', 'Katalog', 'Tezkor', 'Savatcha', 'Profil'])
+    expect(tabs.map((a) => a.getAttribute('href'))).toEqual(['/', '/katalog', '/tezkor-buyurtma', '/savatcha', '/profil'])
   })
   it('“Toifalar” menyusi yoʻq, yuqori menyuda ham yoʻq', async () => {
     open('/')
@@ -107,7 +107,6 @@ describe('profil', () => {
   it('standart holatda sevimlilar yashirin: profilda ham, kartada ham', async () => {
     open('/profil')
     await h1('Profil')
-    expect(screen.queryByRole('link', { name: /Buyurtmalar tarixi/ })).toBeNull()
     expect(screen.queryByRole('heading', { name: 'Sevimlilar' })).toBeNull()
   })
   it('standart holatda mahsulot sahifasida yurakcha yoʻq', async () => {
@@ -130,27 +129,30 @@ describe('profil', () => {
   })
 })
 
-describe('savatcha yoqilganda ham pastki menyu 4 ta', () => {
-  it('menyu 4 ta, savatchaga sarlavhadagi tugma olib boradi', async () => {
+describe('savatcha va tezkor buyurtma tabi', () => {
+  it('savatcha tabi /savatcha ga olib boradi', async () => {
     enable({ cart: true, orders: true })
     open('/')
     await h1('Bayramingiz shirin boshlansin')
     const tabs = within(screen.getByRole('navigation', { name: 'Pastki menyu' })).getAllByRole('link')
-    expect(tabs.map((a) => a.textContent)).toEqual(['Bosh', 'Katalog', 'Qidiruv', 'Profil'])
-    expect(screen.getAllByRole('link', { name: /^Savatcha/ }).some((a) => a.getAttribute('href') === '/savatcha')).toBe(true)
+    expect(tabs.map((a) => a.textContent)).toEqual(['Bosh', 'Katalog', 'Tezkor', 'Savatcha', 'Profil'])
+    expect(tabs.some((a) => a.getAttribute('href') === '/savatcha')).toBe(true)
   })
-  it('savatcha sahifasi pastki menyuda 4 ta boʻlimni saqlaydi', async () => {
+  it('savatcha sahifasida ham pastki menyu 5 ta', async () => {
     enable({ cart: true })
     open('/savatcha')
     await h1(/Savatch/)
-    expect(within(screen.getByRole('navigation', { name: 'Pastki menyu' })).getAllByRole('link')).toHaveLength(4)
+    expect(within(screen.getByRole('navigation', { name: 'Pastki menyu' })).getAllByRole('link')).toHaveLength(5)
   })
-  it('savatcha oʻchiq boʻlsa, sarlavhada savatcha tugmasi yoʻq', async () => {
+  it('savatcha oʻchirilsa, tab ham yoʻqoladi (4 ta qoladi)', async () => {
+    enable({ cart: false })
     open('/')
     await h1('Bayramingiz shirin boshlansin')
+    const tabs = within(screen.getByRole('navigation', { name: 'Pastki menyu' })).getAllByRole('link')
+    expect(tabs.map((a) => a.textContent)).toEqual(['Bosh', 'Katalog', 'Tezkor', 'Profil'])
     expect(screen.queryByRole('link', { name: /^Savatcha/ })).toBeNull()
   })
-  it('savatchadagi mahsulot soni sarlavhadagi tugmada koʻrinadi', async () => {
+  it('savatchadagi mahsulot soni tabdagi belgida koʻrinadi', async () => {
     enable({ cart: true })
     window.localStorage.setItem('shirinlik:v1:cart', JSON.stringify([{ productId: 'sariyogli-kruassan', quantity: 2, selection: {} }]))
     open('/')

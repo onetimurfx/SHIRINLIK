@@ -15,6 +15,10 @@ export interface ProductDraft {
   unit: string
   availability: Availability
   leadDays: string
+  /** Ombordagi miqdor; boʻsh — cheklanmagan. */
+  stock: string
+  /** Sotilgan soni (admin kiritadi); boʻsh — maʼlumot yoʻq. */
+  sold: string
   popularity: string
   shortDescription: string
   description: string
@@ -24,14 +28,14 @@ export interface ProductDraft {
   isNew: boolean
 }
 
-export type DraftErrors = Partial<Record<'name' | 'slug' | 'categoryId' | 'price' | 'oldPrice' | 'leadDays' | 'popularity' | 'images' | 'options', string>>
+export type DraftErrors = Partial<Record<'name' | 'slug' | 'categoryId' | 'price' | 'oldPrice' | 'leadDays' | 'stock' | 'sold' | 'popularity' | 'images' | 'options', string>>
 
 export const MAX_PRODUCT_IMAGES = 4
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T
 
 export function emptyDraft(categoryId: string, type?: ProductType): ProductDraft {
   return {
-    id: null, name: '', slug: '', categoryId, typeId: type?.id ?? '', price: '', oldPrice: '', unit: type?.unit ?? 'dona', availability: 'in_stock', leadDays: '0', popularity: '50',
+    id: null, name: '', slug: '', categoryId, typeId: type?.id ?? '', price: '', oldPrice: '', unit: type?.unit ?? 'dona', availability: 'in_stock', leadDays: '0', stock: '', sold: '', popularity: '50',
     shortDescription: '', description: '', images: [], options: type ? clone(type.options) : [],
     attributes: (type?.attributeLabels ?? []).map((label) => ({ label, value: '' })), isNew: true,
   }
@@ -40,7 +44,7 @@ export function emptyDraft(categoryId: string, type?: ProductType): ProductDraft
 export function draftFromProduct(p: Product): ProductDraft {
   return {
     id: p.id, name: p.name, slug: p.slug, categoryId: p.categoryId, typeId: p.typeId ?? '', price: String(p.price), oldPrice: p.oldPrice ? String(p.oldPrice) : '', unit: p.unit,
-    availability: p.availability, leadDays: String(p.leadDays), popularity: String(p.popularity), shortDescription: p.shortDescription, description: p.description,
+    availability: p.availability, leadDays: String(p.leadDays), stock: p.stock === undefined ? '' : String(p.stock), sold: p.sold ? String(p.sold) : '', popularity: String(p.popularity), shortDescription: p.shortDescription, description: p.description,
     images: [...p.images], options: clone(p.options), attributes: p.attributes.map((a) => ({ ...a })), isNew: p.tags.includes('yangi'),
   }
 }
@@ -75,6 +79,8 @@ export function validateDraft(d: ProductDraft, categories: Category[], products:
   }
   const lead = Number(d.leadDays)
   if (!Number.isInteger(lead) || lead < 0 || lead > 60 || d.leadDays.trim() === '') e.leadDays = '0 dan 60 gacha butun son kiriting.'
+  if (d.stock.trim() !== '' && (!/^\d+$/.test(d.stock.trim()) || Number(d.stock) > 100000)) e.stock = 'Omborni butun son qilib kiriting yoki boʻsh qoldiring.'
+  if (d.sold.trim() !== '' && (!/^\d+$/.test(d.sold.trim()) || Number(d.sold) > 10000000)) e.sold = 'Sotilgan sonini butun son qilib kiriting yoki boʻsh qoldiring.'
   const pop = Number(d.popularity)
   if (!Number.isInteger(pop) || pop < 0 || pop > 100 || d.popularity.trim() === '') e.popularity = '0 dan 100 gacha butun son kiriting.'
   if (d.images.some((src) => src.trim() !== '' && !isImageSource(src.trim()))) e.images = 'Rasm havolasi https:// bilan boshlansin yoki rasm yuklang.'
@@ -116,6 +122,8 @@ export function draftToProduct(d: ProductDraft, existing: Product | undefined, p
   }
   if (old !== null && old > price) product.oldPrice = old
   if (d.typeId) product.typeId = d.typeId
+  if (d.stock.trim() !== '') product.stock = Number(d.stock)
+  if (d.sold.trim() !== '' && Number(d.sold) > 0) product.sold = Number(d.sold)
   return product
 }
 

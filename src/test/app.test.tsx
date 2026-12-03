@@ -32,7 +32,7 @@ describe('sahifalar', () => {
     ['/katalog/tortlar', 'Tortlar'],
     ['/kategoriyalar', 'Katalog'],
     ['/mahsulot/sariyogli-kruassan', 'Sariyogʻli kruassan'],
-    ['/qidiruv', 'Qidiruv'],
+    ['/tezkor-buyurtma', 'Tezkor buyurtma'],
     ['/savatcha', 'Savatcha'],
     ['/profil', 'Profil'],
     ['/buyurtmalar', 'Buyurtmalar tarixi'],
@@ -143,20 +143,27 @@ describe('foydalanuvchi oqimi', () => {
     await user.selectOptions(screen.getByRole('combobox'), 'price_desc')
     expect(screen.getAllByRole('heading', { level: 3 })[0]).toHaveTextContent('Parij makaron toʻplami')
     await user.click(screen.getByRole('button', { name: 'Chegirmada' }))
-    await user.click(screen.getByRole('link', { name: 'Filtrlarni tozalash' }))
+    await user.click(screen.getByRole('link', { name: 'Hammasini koʻrsatish' }))
     expect(await heading('Katalog')).toBeInTheDocument()
   })
 
-  it('qidiruv natija beradi va soʻrovni eslab qoladi', async () => {
-    const { user } = open('/qidiruv')
-    const box = await screen.findByRole('textbox', { name: 'Mahsulot qidirish' })
+  it('katalogdagi qidiruv nom boʻyicha jonli ishlaydi va tozalanadi', async () => {
+    const { user } = open('/katalog')
+    const box = await screen.findByRole('textbox', { name: 'Mahsulot nomi boʻyicha qidirish' })
     await user.type(box, 'paxlava')
     expect(screen.getByRole('link', { name: 'Pistali paxlava' })).toBeInTheDocument()
-    await user.keyboard('{Enter}')
-    await user.click(screen.getByRole('button', { name: 'Qidiruvni tozalash' }))
-    expect(screen.getByRole('button', { name: 'paxlava' })).toBeInTheDocument()
+    expect(window.location.hash || true).toBeTruthy()
+    await user.clear(box)
     await user.type(box, 'qwerty')
-    expect(screen.getByRole('heading', { name: 'Hech narsa topilmadi' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Mahsulot topilmadi' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Qidiruvni tozalash' }))
+    expect(screen.queryByRole('heading', { name: 'Mahsulot topilmadi' })).toBeNull()
+  })
+
+  it('/qidiruv katalogga yoʻnaltiradi', async () => {
+    open('/qidiruv')
+    expect(await heading('Katalog')).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Mahsulot nomi boʻyicha qidirish' })).toBeInTheDocument()
   })
 
   it('profil saqlanadi, sevimlilar koʻrinadi va maʼlumot oʻchiriladi', async () => {

@@ -41,10 +41,21 @@ Qanday ishlaydi:
 - `base: './'`: aktivlar nisbiy yoʻlda, repo nomi yoki oʻz domeni (`CNAME`) oʻzgarsa ham kod oʻzgarmaydi. `dist/` ildizda, `/SHIRINLIK/` va chuqur yoʻlda sinalgan.
 - `dist/` papkasini fayl sifatida (`file://`) ochib boʻlmaydi: `npm run preview` ishlating yoki `npm run build:single` bilan bitta HTML yigʻing.
 
+## Pastki menyu va buyurtma oqimlari
+
+Pastki menyu: **Bosh, Katalog, Tezkor buyurtma, Savatcha, Profil** (qidiruv — katalog ichida). Savatcha yoki Tezkor buyurtma modul oʻchirilsa, tegishli tab ham yoʻqoladi.
+
+- **Savatcha → Buyurtma berish**: koʻp mahsulot, variant, promokod, yetkazib berish yoki olib ketish.
+- **Tezkor buyurtma**: mahsulotni shu sahifada tanlab, ism/telefon/sana/vaqt/izoh kiritiladi, tasdiqlashdan oldin hamma maʼlumot koʻrsatiladi. Faqat olib ketish, toʻlov va yetkazib berish yoʻq.
+- Ikkalasi ham **demo**: onlayn toʻlov va kuryer yoʻq, buyurtma faqat shu brauzerda saqlanadi.
+- **Ombor**: adminda mahsulotga “Omborda (dona)” kiritilsa, savatchada va tezkor buyurtmada shu sondan oshmaydi (boʻsh — cheklanmaydi).
+- **Bosh sahifa lentalari**: Chegirmadagilar, Mashhur, Eng koʻp sotilganlar, Eng arzonlari, Yangi — har biri mustaqil, chapdan oʻngga oʻzi suriladi (barmoq bilan surish/ushlash toʻxtatadi, “harakatni kamaytirish” hurmat qilinadi). “Eng koʻp sotilganlar” faqat haqiqiy maʼlumot boʻlsa koʻrinadi: adminda kiritilgan “Sotilgan soni” va shu brauzerdagi buyurtmalar.
+
 ## Maʼlum cheklovlar
 
 - **Suratlar** Unsplash serveridan yuklanadi: internet kerak. Biror surat oʻchirilsa, kartada pushti oʻrinbosar chiqadi, sayt buzilmaydi. Mijozga koʻrsatishdan oldin hamma suratni koʻzdan kechiring yoki oʻz suratlaringizni `public/images/`ga qoʻying.
 - **Demo maʼlumotlar**: narxlar, tarkib, manzil, ish vaqti va “Nega SHIRINLIK” bandidagi vaʼdalar oʻylab topilgan. Haqiqiy doʻkon uchun almashtiring (`src/data/`, `src/config/`).
+- **Demo: LocalStorage**. Mahsulotlar, sozlamalar, savatcha va buyurtmalar faqat shu brauzerda, shu qurilmada saqlanadi. Boshqa qurilmadagi mijoz buyurtmasi adminga kelmaydi. Backend, haqiqiy toʻlov, SMS va yetkazib berish integratsiyasi yoʻq.
 - **Backend yoʻq**: hamma maʼlumot (admin oʻzgarishlari ham) faqat shu brauzerda (LocalStorage) saqlanadi; admin kirishi haqiqiy himoya emas.
 - **Brauzerlar**: Tailwind CSS 4 zamonaviy brauzerlarni talab qiladi (Chrome/Edge 111+, Safari 16.4+, Firefox 128+). Eski Android WebView’da dizayn buzilishi mumkin.
 - **Bitta HTML fayl** `data:`, `blob:` yoki `about:srcdoc` manzilidan ochilsa, router xotirada ishlaydi: sahifalar almashadi, lekin brauzerning “Orqaga” tugmasi va manzil satri ishlamaydi.
@@ -55,12 +66,13 @@ Qanday ishlaydi:
 | Manzil | Sahifa |
 | --- | --- |
 | `#/` | Bosh sahifa |
-| `#/katalog`, `#/katalog/:kategoriya` | Katalog, filtr va saralash |
+| `#/katalog`, `#/katalog/:kategoriya` | Katalog: nom boʻyicha jonli qidiruv (`?q=`), filtr va saralash |
 | `#/kategoriyalar` | Eski havola: `#/katalog` ga yoʻnaltiriladi (toifalar katalog ichida) |
 | `#/mahsulot/:slug` | Mahsulot tafsilotlari |
-| `#/qidiruv?q=` | Qidiruv |
-| `#/savatcha` | Savatcha va promokod (`SHIRIN10`) — faqat “Tizim → Modullar”da yoqilsa |
-| `#/buyurtma` | Buyurtma berish (shu modul bilan) |
+| `#/qidiruv` | Eski havola: `#/katalog` ga yoʻnaltiriladi (qidiruv endi katalog tepasida) |
+| `#/tezkor-buyurtma` | Tezkor buyurtma: savatchasiz, bir sahifada, faqat doʻkondan olib ketish (“Tizim → Modullar”da oʻchirsa boʻladi) |
+| `#/savatcha` | Savatcha, variant tanlash, ombor chegarasi, promokod (`SHIRIN10`) |
+| `#/buyurtma` | Savatchadan buyurtma berish: yetkazib berish yoki olib ketish |
 | `#/profil` | Profil (ism, telefon, manzil), demo “Admin panel” tugmasi; “Sevimlilar” moduli yoqilsa — sevimlilar roʻyxati |
 | `#/buyurtmalar`, `#/buyurtmalar/:id` | Buyurtmalar tarixi (shu modul bilan) |
 | `#/admin` | Admin panel (demo kirish bilan) |
@@ -120,6 +132,7 @@ Boʻlimlar:
 | Boʻlim | Nima qiladi |
 | --- | --- |
 | Boshqaruv paneli | Mahsulot, kategoriya, chegirma soni, narx xulosasi |
+| Buyurtmalar | Shu brauzerdagi buyurtmalarni koʻrish, holat boʻyicha filtrlash va holatini oʻzgartirish (Qabul qilindi → Tayyorlanmoqda → Yakunlangan / Bekor qilingan; “Yoʻlda” faqat yetkazib berishli savatcha buyurtmasida) |
 | Mahsulotlar | Qoʻshish, tahrirlash, nusxa olish, oʻchirish, qidiruv; 4 tagacha rasm yuklash; parametr va xususiyatlar |
 | Kategoriyalar | Yaratish, tahrirlash, tartibi, yashirish, oʻchirish (ichida mahsulot boʻlsa boshqasiga koʻchiriladi) |
 | Mahsulot turlari | Yangi mahsulot uchun shablon (birlik, xususiyatlar, parametrlar) — kodsiz yangi tur |
@@ -128,7 +141,7 @@ Boʻlimlar:
 | Brend va logo | Nom, logotip (favicon ham), telefon, manzil, Telegram, Instagram |
 | Dizayn sozlamalari | Asosiy rang, fon rangi, Liquid Glass shaffofligi va xiraligi, banner rasmi |
 | Statistika | Koʻrishlar, qidiruvlar, kunlik grafik (faqat shu brauzerda) |
-| Tizim | Modullarni yoqish (savatcha, buyurtmalar, sevimlilar), zaxira nusxa (JSON), tiklash |
+| Tizim | Modullarni yoqish/oʻchirish (savatcha, tezkor buyurtma, buyurtmalar, sevimlilar), zaxira nusxa (JSON), tiklash |
 
 Hamma oʻzgarish doʻkonda darhol koʻrinadi va LocalStorage’da (`shirinlik:v1:site`, `shirinlik:v1:catalog`) saqlanadi. Standart dizayn oʻzgarmaydi: sozlama kiritilmaguncha asl CSS ishlaydi.
 

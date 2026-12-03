@@ -1,8 +1,11 @@
+import { lowStock } from '../../domain/catalog'
 import type { Product } from '../../domain/types'
 
 export function availabilityText(product: Product): string {
   if (product.availability === 'out_of_stock') return 'Hozircha mavjud emas'
   if (product.availability === 'preorder') return `Oldindan tayyorlanadi, ${Math.max(product.leadDays, 1)} kun`
+  const low = lowStock(product)
+  if (low !== null) return `Omborda faqat ${low} ${product.unit} qoldi`
   return product.leadDays > 0 ? `Mavjud, ${product.leadDays} kunda tayyor` : 'Mavjud'
 }
 

@@ -14,6 +14,7 @@ import type { Product } from '../domain/types'
 import { useTitle } from '../hooks/useTitle'
 import { formatPrice } from '../lib/format'
 import { analytics } from '../services/analytics'
+import { useCart } from '../store/CartProvider'
 import { useCatalog } from '../store/CatalogProvider'
 import { useSite } from '../store/SiteProvider'
 import { NotFoundPage } from './NotFoundPage'
@@ -21,10 +22,13 @@ import { NotFoundPage } from './NotFoundPage'
 function ProductView({ product }: { product: Product }) {
   const { products, categoryById } = useCatalog()
   const addToCart = useAddToCart()
+  const { room } = useCart()
   const { features, brand } = useSite().site
   useEffect(() => analytics.view(product.id, product.categoryId), [product.id, product.categoryId])
   const [selection, setSelection] = useState(() => defaultSelection(product))
-  const [quantity, setQuantity] = useState(1)
+  const [wanted, setQuantity] = useState(1)
+  const left = room(product)
+  const quantity = Math.min(wanted, Math.max(1, left))
   const [image, setImage] = useState(product.images[0] ?? '')
   const category = categoryById(product.categoryId)
   const available = isAvailable(product)
@@ -84,12 +88,12 @@ function ProductView({ product }: { product: Product }) {
 
           {features.cart ? (
           <div className="buybar glass-strong flex items-center gap-2 min-[900px]:mt-7!">
-            {available && <QuantityStepper label="Mahsulot soni" value={quantity} onChange={setQuantity} />}
-            <button type="button" className="btn btn-primary min-w-0 flex-1 px-3!" disabled={!available} onClick={() => addToCart(product, quantity, selection)}>
+            {available && left > 0 && <QuantityStepper label="Mahsulot soni" value={quantity} max={left} onChange={setQuantity} />}
+            <button type="button" className="btn btn-primary min-w-0 flex-1 px-3!" disabled={!available || left <= 0} onClick={() => addToCart(product, quantity, selection)}>
               <ShoppingBag size={18} aria-hidden className="shrink-0 max-[380px]:hidden" />
               <span>
-                {available ? 'Savatchaga' : 'Hozircha mavjud emas'}
-                {available && <span className="block text-xs font-medium opacity-85">{formatPrice(price * quantity)}</span>}
+                {!available ? 'Hozircha mavjud emas' : left <= 0 ? 'Hammasi savatchada' : 'Savatchaga'}
+                {available && left > 0 && <span className="block text-xs font-medium opacity-85">{formatPrice(price * quantity)}</span>}
               </span>
             </button>
           </div>

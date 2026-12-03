@@ -1,4 +1,4 @@
-import { ClipboardList, Search, ShoppingBag, UserRound } from 'lucide-react'
+import { ShoppingBag, UserRound } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useCart } from '../../store/CartProvider'
@@ -50,24 +50,6 @@ export function Header() {
           <Logo />
           <DesktopNav />
           <div className="flex items-center">
-            {features.cart && (
-              <Link to="/savatcha" className="icon-btn relative hover:bg-white/80 min-[900px]:hidden!" aria-label={count > 0 ? `Savatcha, ${count} ta mahsulot` : 'Savatcha'}>
-                <ShoppingBag size={20} aria-hidden />
-                {count > 0 && (
-                  <span key={count} className="bump absolute top-0.5 right-0.5 grid h-[1.05rem] min-w-[1.05rem] place-items-center rounded-full bg-berry-600 px-1 text-[0.62rem] leading-none font-bold text-white" aria-hidden>
-                    {count}
-                  </span>
-                )}
-              </Link>
-            )}
-            {features.orders && (
-              <Link to="/buyurtmalar" className="icon-btn hover:bg-white/80 min-[900px]:hidden!" aria-label="Buyurtmalar tarixi">
-                <ClipboardList size={20} aria-hidden />
-              </Link>
-            )}
-            <Link to="/qidiruv" className="icon-btn hidden! hover:bg-white/80 min-[900px]:inline-grid!" aria-label="Qidiruv">
-              <Search size={20} aria-hidden />
-            </Link>
             <Link to="/profil" className="icon-btn hidden! hover:bg-white/80 min-[900px]:inline-grid!" aria-label="Profil">
               <UserRound size={20} aria-hidden />
             </Link>

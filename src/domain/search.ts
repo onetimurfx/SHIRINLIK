@@ -1,14 +1,8 @@
 import type { Catalog, Product } from './types'
+import { normalize } from '../lib/text'
 import { visibleProducts } from './catalog'
 
-/** Oʻzbekcha apostrof turlari (oʻ, o‘, o', o`) bir xil hisoblanadi. */
-export function normalize(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[ʻʼ‘’'`´]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-}
+export { normalize }
 
 export function searchProducts(catalog: Catalog, query: string): Product[] {
   const tokens = normalize(query).split(' ').filter(Boolean)

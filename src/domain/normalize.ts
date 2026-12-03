@@ -34,6 +34,8 @@ function normalizeProduct(p: unknown): Product[] {
     id: str(p.id), slug: str(p.slug), categoryId: str(p.categoryId), name: str(p.name), price,
     ...(old > price ? { oldPrice: old } : {}),
     ...(str(p.typeId) ? { typeId: str(p.typeId) } : {}),
+    ...(typeof p.stock === 'number' && Number.isFinite(p.stock) && p.stock >= 0 ? { stock: Math.trunc(p.stock) } : {}),
+    ...(typeof p.sold === 'number' && Number.isFinite(p.sold) && p.sold > 0 ? { sold: Math.trunc(p.sold) } : {}),
     unit: str(p.unit, 'dona'), shortDescription: str(p.shortDescription), description: str(p.description),
     images: strings(p.images), availability: availabilities.find((a) => a === p.availability) ?? 'in_stock',
     leadDays: clamp(Math.trunc(num(p.leadDays, 0)), 0, 60), popularity: num(p.popularity, 50),

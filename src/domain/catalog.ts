@@ -1,12 +1,15 @@
-import type { Catalog, Category, Product, Selection } from './types'
+import { shop } from '../config/shop'
+import { normalize } from '../lib/text'
+import type { Catalog, Category, Order, Product, Selection } from './types'
 
-export type SortKey = 'popular' | 'new' | 'price_asc' | 'price_desc'
+export type SortKey = 'popular' | 'new' | 'price_asc' | 'price_desc' | 'sold'
 
 export const sortLabels: Record<SortKey, string> = {
   popular: 'Mashhurlari',
   new: 'Yangilari',
   price_asc: 'Arzonroq',
   price_desc: 'Qimmatroq',
+  sold: 'Koʻp sotilgan',
 }
 
 export const isSortKey = (value: string | null): value is SortKey => value !== null && Object.hasOwn(sortLabels, value)
@@ -21,7 +24,47 @@ export function visibleProducts(catalog: Catalog): Product[] {
   return catalog.products.filter((p) => ids.has(p.categoryId))
 }
 
-export const isAvailable = (product: Product): boolean => product.availability !== 'out_of_stock'
+export const isAvailable = (product: Product): boolean =>
+  product.availability !== 'out_of_stock' && (product.stock === undefined || product.stock > 0)
+
+/** Bir mahsulotdan buyurtmaga qoʻshish mumkin boʻlgan eng koʻp miqdor (ombor va umumiy chegara). */
+export const maxQuantityFor = (product: Product): number =>
+  Math.max(0, Math.min(shop.maxQuantity, product.stock ?? shop.maxQuantity))
+
+/** Ombor kam qolganda (5 tagacha) koʻrsatiladi. */
+export const lowStock = (product: Product): number | null =>
+  product.availability === 'in_stock' && product.stock !== undefined && product.stock > 0 && product.stock <= 5 ? product.stock : null
+
+/**
+ * Haqiqiy sotuv soni: adminda kiritilgan `sold` + shu brauzerdagi bekor qilinmagan buyurtmalar.
+ * Maʼlumot boʻlmasa 0 — hech qanday taxminiy raqam yaratilmaydi.
+ */
+export function salesCounts(products: Product[], orders: Order[]): Map<string, number> {
+  const counts = new Map(products.map((p) => [p.id, p.sold ?? 0]))
+  for (const order of orders) {
+    if (order.status === 'cancelled') continue
+    for (const item of order.items) if (counts.has(item.productId)) counts.set(item.productId, (counts.get(item.productId) ?? 0) + item.quantity)
+  }
+  return counts
+}
+
+export function bestSellers(products: Product[], orders: Order[], limit = 12): Product[] {
+  const counts = salesCounts(products, orders)
+  return products
+    .filter((p) => (counts.get(p.id) ?? 0) > 0)
+    .sort((a, b) => (counts.get(b.id) ?? 0) - (counts.get(a.id) ?? 0) || b.popularity - a.popularity)
+    .slice(0, limit)
+}
+
+/** Faqat mahsulot nomi boʻyicha; barcha soʻzlar nomda boʻlishi kerak (oʻ/o‘/o' bir xil). */
+export function searchByName(products: Product[], query: string): Product[] {
+  const tokens = normalize(query).split(' ').filter(Boolean)
+  if (tokens.length === 0) return products
+  return products.filter((p) => {
+    const name = normalize(p.name)
+    return tokens.every((t) => name.includes(t))
+  })
+}
 
 export function discountPercent(product: Product): number {
   if (!product.oldPrice || product.oldPrice <= product.price) return 0
@@ -33,9 +76,14 @@ const comparators: Record<SortKey, (a: Product, b: Product) => number> = {
   new: (a, b) => b.createdAt.localeCompare(a.createdAt),
   price_asc: (a, b) => a.price - b.price,
   price_desc: (a, b) => b.price - a.price,
+  sold: (a, b) => (b.sold ?? 0) - (a.sold ?? 0) || b.popularity - a.popularity,
 }
 
-export function sortProducts(products: Product[], key: SortKey): Product[] {
+export function sortProducts(products: Product[], key: SortKey, orders: Order[] = []): Product[] {
+  if (key === 'sold') {
+    const counts = salesCounts(products, orders)
+    return [...products].sort((a, b) => (counts.get(b.id) ?? 0) - (counts.get(a.id) ?? 0) || b.popularity - a.popularity)
+  }
   return [...products].sort(comparators[key])
 }
 

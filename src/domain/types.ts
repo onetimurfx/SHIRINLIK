@@ -41,6 +41,10 @@ export interface Product {
   /** Tayyorlash uchun kerak boʻladigan kunlar. */
   leadDays: number
   popularity: number
+  /** Omborda qolgan miqdor. Berilmasa — cheklov yoʻq (buyurtma bilan tayyorlanadi). */
+  stock?: number
+  /** Haqiqiy sotuv soni (admin kiritadi). Berilmasa, sotuv statistikasi yoʻq deb hisoblanadi. */
+  sold?: number
   createdAt: string
   tags: string[]
   options: ProductOption[]
@@ -104,6 +108,8 @@ export interface Order {
   totals: Totals
   promoCode: string | null
   form: CheckoutForm
+  /** `quick` — Tezkor buyurtma (savatchasiz, doʻkondan olib ketish). Boʻlmasa — savatcha orqali. */
+  source?: 'cart' | 'quick'
 }
 
 export interface Profile {
@@ -168,7 +174,7 @@ export interface Theme {
   glassBlur: number
 }
 
-export type FeatureId = 'cart' | 'orders' | 'profile' | 'favorites'
+export type FeatureId = 'cart' | 'quickOrder' | 'orders' | 'profile' | 'favorites'
 export type Features = Record<FeatureId, boolean>
 
 export interface SiteSettings {

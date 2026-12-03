@@ -48,7 +48,7 @@ function PromoForm() {
 }
 
 export function CartPage() {
-  const { items, promoCode, setQuantity, remove } = useCart()
+  const { items, promoCode, setQuantity, setSelection, remove } = useCart()
   useTitle('Savatcha')
   const totals = calculateTotals(items, promoCode, 'delivery')
   const canCheckout = items.some((i) => i.available)
@@ -83,10 +83,23 @@ export function CartPage() {
                       <Trash2 size={18} aria-hidden />
                     </button>
                   </div>
+                  {item.available && item.product.options.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {item.product.options.map((option) => (
+                        <label key={option.id} className="flex items-center gap-1.5 text-sm">
+                          <span className="text-muted">{option.name}:</span>
+                          <select className="field min-h-9! w-auto! px-3! py-1! text-sm" aria-label={`${item.product.name}: ${option.name}`} value={item.selection[option.id] ?? option.choices[0]?.id} onChange={(e) => setSelection(item.key, { ...item.selection, [option.id]: e.target.value })}>
+                            {option.choices.map((c) => <option key={c.id} value={c.id}>{c.label}{c.priceDelta ? ` (+${formatPrice(c.priceDelta)})` : ''}</option>)}
+                          </select>
+                        </label>
+                      ))}
+                    </div>
+                  )}
                   {item.available ? (
                     <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
-                      <QuantityStepper label={`${item.product.name} soni`} value={item.quantity} onChange={(q) => setQuantity(item.key, q)} />
+                      <QuantityStepper label={`${item.product.name} soni`} value={item.quantity} max={item.maxQuantity} onChange={(q) => setQuantity(item.key, q)} />
                       <span className="font-bold tabular-nums">{formatPrice(item.total)}</span>
+                      {item.quantity >= item.maxQuantity && item.product.stock !== undefined && <p className="w-full text-xs text-muted">Omborda koʻpi bilan {item.product.stock} {item.product.unit} bor.</p>}
                     </div>
                   ) : (
                     <p className="mt-auto pt-2 text-sm font-medium text-berry-600">Hozircha mavjud emas, jami summaga qoʻshilmadi.</p>
@@ -113,6 +126,7 @@ export function CartPage() {
             ) : (
               <button type="button" className="btn btn-primary w-full" disabled>Buyurtma berish</button>
             )}
+            <p className="text-xs text-muted">Demo rejim: toʻlov olinmaydi, kuryer yoʻq — buyurtma faqat shu brauzerda saqlanadi.</p>
           </aside>
         </div>
       )}

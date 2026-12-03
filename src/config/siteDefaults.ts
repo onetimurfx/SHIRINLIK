@@ -6,13 +6,14 @@ export const DEFAULT_THEME = { primary: '#b5144e', background: '#fff6ec', glassO
 
 /** Keyingi bosqichlarda yoqiladigan modullar. Yangi modul: shu yerga qoʻshing va `useFeature(id)` bilan tekshiring. */
 export const featureList: { id: FeatureId; label: string; description: string }[] = [
-  { id: 'cart', label: 'Savatcha', description: 'Mahsulotni savatchaga qoʻshish va buyurtma berish tugmalari.' },
-  { id: 'orders', label: 'Buyurtmalar tarixi', description: 'Buyurtma berish sahifasi va buyurtmalar roʻyxati.' },
+  { id: 'cart', label: 'Savatcha', description: 'Pastki menyudagi “Savatcha”, mahsulotdagi “Savatchaga” tugmasi va savatcha orqali buyurtma berish.' },
+  { id: 'quickOrder', label: 'Tezkor buyurtma', description: 'Pastki menyudagi “Tezkor buyurtma”: savatchasiz, doʻkondan olib ketish uchun buyurtma.' },
+  { id: 'orders', label: 'Buyurtmalar tarixi', description: 'Profildagi buyurtmalar roʻyxati (buyurtma berilgan boʻlsa, savatcha yoki tezkor buyurtma yoqilganda ham koʻrinadi).' },
   { id: 'favorites', label: 'Sevimlilar', description: 'Mahsulot kartasidagi yurakcha tugmasi va profildagi sevimlilar roʻyxati.' },
 ]
 
 /** `profile` doim yoqilgan: Profil sahifasi pastki menyuning doimiy boʻlimi (admin uni oʻchira olmaydi). */
-export const defaultFeatures = (): Features => ({ cart: false, orders: false, profile: true, favorites: false })
+export const defaultFeatures = (): Features => ({ cart: true, quickOrder: true, orders: true, profile: true, favorites: false })
 
 export const defaultSite = (): SiteSettings => ({
   brand: {

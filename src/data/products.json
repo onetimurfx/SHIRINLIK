@@ -49,7 +49,8 @@
         "value": "+2…+6 °C, 72 soatgacha"
       }
     ],
-    "typeId": "tort"
+    "typeId": "tort",
+    "stock": 6
   },
   {
     "id": "pushti-bayram-torti",
@@ -102,7 +103,8 @@
       }
     ],
     "oldPrice": 340000,
-    "typeId": "tort"
+    "typeId": "tort",
+    "stock": 6
   },
   {
     "id": "shokolad-sousli-tort",
@@ -154,7 +156,8 @@
         "value": "+2…+6 °C, 48 soatgacha"
       }
     ],
-    "typeId": "tort"
+    "typeId": "tort",
+    "stock": 6
   },
   {
     "id": "shokoladli-muss-tort",
@@ -268,7 +271,8 @@
         "value": "Xona haroratida 24 soat"
       }
     ],
-    "typeId": "dona"
+    "typeId": "dona",
+    "stock": 12
   },
   {
     "id": "shakar-upali-kruassan",
@@ -296,7 +300,8 @@
         "value": "3 dona"
       }
     ],
-    "typeId": "dona"
+    "typeId": "dona",
+    "stock": 12
   },
   {
     "id": "dolchinli-bulochka",
@@ -323,7 +328,8 @@
       }
     ],
     "oldPrice": 30000,
-    "typeId": "dona"
+    "typeId": "dona",
+    "stock": 12
   },
   {
     "id": "pistali-paxlava",
@@ -370,7 +376,8 @@
         "value": "7 kungacha"
       }
     ],
-    "typeId": "dona"
+    "typeId": "dona",
+    "stock": 12
   },
   {
     "id": "qizil-baxmal-kapkeyk",
@@ -396,7 +403,8 @@
         "value": "90 g"
       }
     ],
-    "typeId": "dona"
+    "typeId": "dona",
+    "stock": 16
   },
   {
     "id": "qulupnayli-kapkeyk",
@@ -423,7 +431,8 @@
       }
     ],
     "oldPrice": 28000,
-    "typeId": "dona"
+    "typeId": "dona",
+    "stock": 16
   },
   {
     "id": "funduqli-kapkeyk",
@@ -451,7 +460,8 @@
         "value": "100 g"
       }
     ],
-    "typeId": "dona"
+    "typeId": "dona",
+    "stock": 16
   },
   {
     "id": "kapkeyk-toplami",
@@ -478,7 +488,8 @@
       }
     ],
     "oldPrice": 150000,
-    "typeId": "dona"
+    "typeId": "dona",
+    "stock": 16
   },
   {
     "id": "makaron-uchligi",
@@ -508,7 +519,8 @@
         "value": "Bodom uni, tuxum oqi"
       }
     ],
-    "typeId": "quti"
+    "typeId": "quti",
+    "stock": 24
   },
   {
     "id": "parij-makaron-toplami",
@@ -555,7 +567,8 @@
         "value": "+2…+6 °C, 5 kun"
       }
     ],
-    "typeId": "quti"
+    "typeId": "quti",
+    "stock": 24
   },
   {
     "id": "makaron-minorasi",
@@ -624,7 +637,8 @@
         "value": "4 dona"
       }
     ],
-    "typeId": "dona"
+    "typeId": "dona",
+    "stock": 20
   },
   {
     "id": "yumshoq-markazli-pechenye",
@@ -669,7 +683,8 @@
         "value": "4 dona"
       }
     ],
-    "typeId": "dona"
+    "typeId": "dona",
+    "stock": 20
   },
   {
     "id": "uy-pechenyesi",
@@ -696,7 +711,8 @@
       }
     ],
     "oldPrice": 45000,
-    "typeId": "dona"
+    "typeId": "dona",
+    "stock": 20
   },
   {
     "id": "kakaoli-tryufel",
@@ -739,7 +755,8 @@
         "value": "Qora shokolad, qaymoq, kakao"
       }
     ],
-    "typeId": "quti"
+    "typeId": "quti",
+    "stock": 30
   },
   {
     "id": "yongoqli-tryufel",
@@ -771,7 +788,8 @@
         "value": "Shokolad, yongʻoq, kokos"
       }
     ],
-    "typeId": "quti"
+    "typeId": "quti",
+    "stock": 30
   },
   {
     "id": "sovga-shokolad-qutisi",
@@ -798,7 +816,8 @@
       }
     ],
     "oldPrice": 210000,
-    "typeId": "quti"
+    "typeId": "quti",
+    "stock": 30
   },
   {
     "id": "rangli-karamellar",
@@ -824,7 +843,8 @@
         "value": "300 g"
       }
     ],
-    "typeId": "quti"
+    "typeId": "quti",
+    "stock": 30
   },
   {
     "id": "muzqaymoqli-pechenye-desert",
@@ -876,7 +896,8 @@
         "value": "200 g"
       }
     ],
-    "typeId": "porsiya"
+    "typeId": "porsiya",
+    "stock": 14
   },
   {
     "id": "shokoladli-brauni",
@@ -919,7 +940,8 @@
         "value": "1 dona — 95 g"
       }
     ],
-    "typeId": "porsiya"
+    "typeId": "porsiya",
+    "stock": 14
   },
   {
     "id": "oreo-stakan-deserti",
@@ -947,7 +969,8 @@
         "value": "220 g"
       }
     ],
-    "typeId": "porsiya"
+    "typeId": "porsiya",
+    "stock": 14
   },
   {
     "id": "glazurli-donut",
@@ -973,7 +996,8 @@
         "value": "75 g"
       }
     ],
-    "typeId": "dona"
+    "typeId": "dona",
+    "stock": 10
   },
   {
     "id": "donut-qutisi",
@@ -1000,7 +1024,8 @@
       }
     ],
     "oldPrice": 108000,
-    "typeId": "dona"
+    "typeId": "dona",
+    "stock": 10
   },
   {
     "id": "mevali-tartlar",
@@ -1028,6 +1053,7 @@
         "value": "6 dona"
       }
     ],
-    "typeId": "dona"
+    "typeId": "dona",
+    "stock": 10
   }
 ]

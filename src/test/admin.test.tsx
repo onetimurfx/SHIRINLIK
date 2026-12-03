@@ -27,19 +27,24 @@ async function login(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('button', { name: 'Kirish' }))
 }
 
-describe('xaridor interfeysi (standart)', () => {
-  it('savatcha va buyurtma tugmalari yoʻq, katalog bor', async () => {
+describe('xaridor interfeysi (modullar oʻchiq)', () => {
+  const off = () => window.localStorage.setItem('shirinlik:v1:site', JSON.stringify({ features: { cart: false, quickOrder: false, orders: false } }))
+  it('savatcha va tezkor buyurtma oʻchiq boʻlsa, tugmalar yoʻq, katalog bor', async () => {
+    off()
     open('/')
     await h1('Bayramingiz shirin boshlansin')
     expect(screen.queryByRole('link', { name: /savatcha/i })).toBeNull()
+    expect(screen.queryByRole('link', { name: /tezkor/i })).toBeNull()
     expect(screen.getAllByRole('link', { name: /katalog/i }).length).toBeGreaterThan(0)
   })
-  it('mahsulot sahifasida “savatchaga” tugmasi yoʻq', async () => {
+  it('savatcha oʻchiq boʻlsa, mahsulot sahifasida “savatchaga” tugmasi yoʻq', async () => {
+    off()
     open('/mahsulot/sariyogli-kruassan')
     await h1('Sariyogʻli kruassan')
     expect(screen.queryByRole('button', { name: /savatchaga/i })).toBeNull()
   })
-  it('savatcha sahifasi standart yoʻq (404)', async () => {
+  it('savatcha oʻchiq boʻlsa, /savatcha va /tezkor-buyurtma 404', async () => {
+    off()
     open('/savatcha')
     expect(await screen.findByRole('heading', { name: 'Sahifa topilmadi' })).toBeInTheDocument()
   })
@@ -148,11 +153,13 @@ describe('admin panel', () => {
     expect(stored('site').banners.some((b: { title: string }) => b.title === 'Yangi yil')).toBe(true)
   })
 
-  it('modullar yoqilsa savatcha doʻkonda paydo boʻladi', async () => {
+  it('tizim modullarini (savatcha, tezkor buyurtma) oʻchirish mumkin', async () => {
     const user = open('/admin/tizim')
     await login(user)
     await h1('Tizim')
     await user.click(screen.getByRole('switch', { name: 'Savatcha' }))
-    expect(stored('site').features.cart).toBe(true)
+    expect(stored('site').features.cart).toBe(false)
+    await user.click(screen.getByRole('switch', { name: 'Tezkor buyurtma' }))
+    expect(stored('site').features.quickOrder).toBe(false)
   })
 })

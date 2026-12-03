@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react'
-import type { Order, Profile } from '../domain/types'
+import type { Order, OrderStatus, Profile } from '../domain/types'
 import { canCancel } from '../domain/orders'
 import { isOrderList, isProfile, isStringList } from '../services/guards'
 import { createStrictContext } from './createContext'
@@ -13,6 +13,8 @@ interface UserValue {
   orders: Order[]
   addOrder: (order: Order) => void
   cancelOrder: (id: string) => void
+  /** Admin panel: buyurtma holatini oʻzgartiradi. */
+  setOrderStatus: (id: string, status: OrderStatus) => void
   recentSearches: string[]
   rememberSearch: (query: string) => void
   clearSearches: () => void
@@ -41,6 +43,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
       addOrder: (order) => setOrders((list) => [order, ...list]),
       cancelOrder: (id) =>
         setOrders((list) => list.map((o) => (o.id === id && canCancel(o) ? { ...o, status: 'cancelled' } : o))),
+      setOrderStatus: (id, status) => setOrders((list) => list.map((o) => (o.id === id ? { ...o, status } : o))),
       recentSearches,
       rememberSearch: (query) => {
         const q = query.trim()

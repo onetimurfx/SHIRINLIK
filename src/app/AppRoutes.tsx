@@ -10,7 +10,7 @@ import { OrderPage } from '../pages/OrderPage'
 import { OrdersPage } from '../pages/OrdersPage'
 import { ProductPage } from '../pages/ProductPage'
 import { ProfilePage } from '../pages/ProfilePage'
-import { SearchPage } from '../pages/SearchPage'
+import { QuickOrderPage } from '../pages/QuickOrderPage'
 import { useFeature } from '../store/SiteProvider'
 
 // Admin panel alohida boʻlak sifatida yuklanadi: xaridor sayti yengil qoladi.
@@ -19,6 +19,8 @@ const AdminApp = lazy(() => import('../admin/AdminApp'))
 export function AppRoutes() {
   const cart = useFeature('cart')
   const orders = useFeature('orders')
+  const quick = useFeature('quickOrder')
+  const hasOrders = orders || cart || quick
   return (
     <Routes>
       <Route
@@ -35,12 +37,14 @@ export function AppRoutes() {
         {/* Eski havola: toifalar endi katalog ichida. */}
         <Route path="kategoriyalar" element={<Navigate to="/katalog" replace />} />
         <Route path="mahsulot/:slug" element={<ProductPage />} />
-        <Route path="qidiruv" element={<SearchPage />} />
+        {/* Qidiruv endi Katalog sahifasining yuqorisida. */}
+        <Route path="qidiruv" element={<Navigate to="/katalog" replace />} />
+        {quick && <Route path="tezkor-buyurtma" element={<QuickOrderPage />} />}
         {cart && <Route path="savatcha" element={<CartPage />} />}
         {cart && <Route path="buyurtma" element={<CheckoutPage />} />}
         <Route path="profil" element={<ProfilePage />} />
-        {(orders || cart) && <Route path="buyurtmalar" element={<OrdersPage />} />}
-        {(orders || cart) && <Route path="buyurtmalar/:orderId" element={<OrderPage />} />}
+        {hasOrders && <Route path="buyurtmalar" element={<OrdersPage />} />}
+        {hasOrders && <Route path="buyurtmalar/:orderId" element={<OrderPage />} />}
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

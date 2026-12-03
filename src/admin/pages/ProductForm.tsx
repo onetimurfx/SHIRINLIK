@@ -79,6 +79,8 @@ function Editor({ productId }: { productId?: string }) {
             <Field label="Oʻlchov birligi" value={draft.unit} onChange={(e) => set({ unit: e.target.value })} />
             <SelectField label="Mavjudlik" value={draft.availability} onChange={(v) => set({ availability: v as ProductDraft['availability'] })} options={[{ value: 'in_stock', label: 'Mavjud' }, { value: 'preorder', label: 'Buyurtma bilan' }, { value: 'out_of_stock', label: 'Tugagan' }]} />
             <Field label="Tayyorlash (kun)" inputMode="numeric" value={draft.leadDays} error={errors.leadDays} onChange={(e) => set({ leadDays: e.target.value })} />
+            <Field label="Omborda (dona)" inputMode="numeric" value={draft.stock} error={errors.stock} hint="Boʻsh qoldirsangiz, cheklanmaydi. Savatchada shu sondan oshmaydi." onChange={(e) => set({ stock: e.target.value })} />
+            <Field label="Sotilgan soni" inputMode="numeric" value={draft.sold} error={errors.sold} hint="“Eng koʻp sotilganlar” uchun. Boʻsh boʻlsa, hisobga olinmaydi." onChange={(e) => set({ sold: e.target.value })} />
             <Field label="Mashhurlik (0–100)" inputMode="numeric" value={draft.popularity} error={errors.popularity} onChange={(e) => set({ popularity: e.target.value })} />
           </div>
           <label className="mt-4 flex items-center gap-3 font-medium"><input type="checkbox" className="size-5 accent-berry-600" checked={draft.isNew} onChange={(e) => set({ isNew: e.target.checked })} />“Yangi” belgisi</label>
